@@ -9,7 +9,7 @@
 import { type z } from "zod";
 import { type Lazy } from "./lazy.js";
 
-export class SchemaConverter<Schema extends z.ZodTypeAny, Encoded> {
+export class SchemaConverter<Schema extends z.ZodType, Encoded> {
   // Properties
 
   readonly schema: Schema;

@@ -64,18 +64,15 @@ export interface FHIRExtension extends z.output<
 }
 
 export const fhirExtensionConverter = (() => {
-  const fhirExtensionSchema: z.ZodType<
-    FHIRExtension,
-    z.ZodTypeDef,
-    FHIRExtensionInput
-  > = fhirExtensionBaseConverter.value.schema.extend({
-    valueCodeableConcept: optionalish(
-      z.lazy(() => fhirCodeableConceptConverter.value.schema),
-    ),
-    valueMedicationRequest: optionalish(
-      z.lazy(() => fhirMedicationRequestConverter.value.schema),
-    ),
-  });
+  const fhirExtensionSchema: z.ZodType<FHIRExtension, FHIRExtensionInput> =
+    fhirExtensionBaseConverter.value.schema.extend({
+      valueCodeableConcept: optionalish(
+        z.lazy(() => fhirCodeableConceptConverter.value.schema),
+      ),
+      valueMedicationRequest: optionalish(
+        z.lazy(() => fhirMedicationRequestConverter.value.schema),
+      ),
+    });
 
   const fhirExtensionEncode = (
     object: z.output<typeof fhirExtensionSchema>,

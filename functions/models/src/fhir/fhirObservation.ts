@@ -86,7 +86,7 @@ export const fhirObservationConverter = new Lazy(
     new SchemaConverter({
       schema: fhirResourceConverter.value.schema
         .extend({
-          status: z.nativeEnum(FHIRObservationStatus),
+          status: z.enum(FHIRObservationStatus),
           code: z.lazy(() => fhirCodeableConceptConverter.value.schema),
           component: optionalish(
             z

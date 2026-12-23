@@ -65,6 +65,8 @@ jobs:
         run: npm install -g firebase-tools
       - name: Build
         run: npm run build
+      - name: Test Models
+        run: npm --prefix functions/models test
       - name: Test
         id: test
         run: npm run test:ci

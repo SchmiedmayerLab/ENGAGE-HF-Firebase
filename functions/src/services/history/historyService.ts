@@ -18,7 +18,7 @@ export const historyChangeItemConverter = new SchemaConverter({
   schema: z.object({
     path: z.string(),
     date: dateTimeConverter.schema,
-    data: z.unknown(),
+    data: z.unknown().optional(),
   }),
   encode: (object) => ({
     path: object.path,

@@ -9,6 +9,7 @@
 import { z } from "zod";
 import { Lazy } from "../helpers/lazy.js";
 import { SchemaConverter } from "../helpers/schemaConverter.js";
+import { storedNumber } from "../helpers/storedNumber.js";
 import { localizedTextConverter, type LocalizedText } from "./localizedText.js";
 
 export const videoConverter = new Lazy(
@@ -18,7 +19,7 @@ export const videoConverter = new Lazy(
         .object({
           title: localizedTextConverter.schema,
           youtubeId: localizedTextConverter.schema,
-          orderIndex: z.number(),
+          orderIndex: storedNumber,
           description: localizedTextConverter.schema,
         })
         .transform((content) => new Video(content)),

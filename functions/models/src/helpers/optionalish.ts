@@ -8,10 +8,10 @@
 
 import { z } from "zod";
 
-export const optionalish = <T extends z.ZodTypeAny>(type: T) =>
+export const optionalish = <T extends z.ZodType>(type: T) =>
   type.or(z.null().transform(() => undefined)).optional();
 
-export const optionalishDefault = <T extends z.ZodTypeAny>(
+export const optionalishDefault = <T extends z.ZodType>(
   type: T,
   defaultValue: z.output<T>,
 ) =>

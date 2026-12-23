@@ -14,6 +14,7 @@ import {
 import { Lazy } from "../../helpers/lazy.js";
 import { optionalish } from "../../helpers/optionalish.js";
 import { SchemaConverter } from "../../helpers/schemaConverter.js";
+import { storedInteger, storedNumber } from "../../helpers/storedNumber.js";
 import { fhirCodingConverter } from "./fhirCoding.js";
 import { fhirExtensionConverter } from "./fhirElement.js";
 import { fhirQuantityConverter } from "./fhirQuantity.js";
@@ -76,10 +77,10 @@ export enum FHIRQuestionnaireItemEnableBehavior {
 const fhirQuestionnaireItemEnableWhenConverter = new SchemaConverter({
   schema: z.object({
     question: z.string(),
-    operator: z.nativeEnum(FHIRQuestionnaireItemEnableWhenOperator),
+    operator: z.enum(FHIRQuestionnaireItemEnableWhenOperator),
     answerBoolean: optionalish(z.boolean()),
-    answerDecimal: optionalish(z.number()),
-    answerInteger: optionalish(z.number().int()),
+    answerDecimal: optionalish(storedNumber),
+    answerInteger: optionalish(storedInteger),
     answerDate: optionalish(dateConverter.schema),
     answerDateTime: optionalish(dateTimeConverter.schema),
     answerString: optionalish(z.string()),
@@ -126,7 +127,7 @@ const fhirQuestionnaireItemBaseConverter = new Lazy(
     new SchemaConverter({
       schema: z.object({
         linkId: optionalish(z.string()),
-        type: optionalish(z.nativeEnum(FHIRQuestionnaireItemType)),
+        type: optionalish(z.enum(FHIRQuestionnaireItemType)),
         text: optionalish(z.string()),
         required: optionalish(z.boolean()),
         unit: optionalish(z.string()),
@@ -137,7 +138,7 @@ const fhirQuestionnaireItemBaseConverter = new Lazy(
           fhirQuestionnaireItemEnableWhenConverter.schema.array(),
         ),
         enableBehavior: optionalish(
-          z.nativeEnum(FHIRQuestionnaireItemEnableBehavior),
+          z.enum(FHIRQuestionnaireItemEnableBehavior),
         ),
         extension: z.lazy(() =>
           optionalish(fhirExtensionConverter.schema.array()),
@@ -178,7 +179,6 @@ export interface FHIRQuestionnaireItem extends z.output<
 export const fhirQuestionnaireItemConverter = new Lazy(() => {
   const fhirQuestionnaireItemSchema: z.ZodType<
     FHIRQuestionnaireItem,
-    z.ZodTypeDef,
     FHIRQuestionnaireItemInput
   > = fhirQuestionnaireItemBaseConverter.value.schema.extend({
     item: optionalish(z.lazy(() => fhirQuestionnaireItemSchema.array())),

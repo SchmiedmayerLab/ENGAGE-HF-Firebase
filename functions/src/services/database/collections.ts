@@ -6,6 +6,9 @@
 // SPDX-License-Identifier: MIT
 //
 
+/* eslint-disable @typescript-eslint/no-unsafe-enum-assignment --
+   The rule does not recognize the enum types that zod infers. The compiler checks these arguments. */
+
 import {
   fhirAllergyIntoleranceConverter,
   fhirAppointmentConverter,
