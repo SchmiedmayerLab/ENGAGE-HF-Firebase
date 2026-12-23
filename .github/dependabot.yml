@@ -25,9 +25,12 @@ updates:
     multi-ecosystem-group: "weekly-dependencies"
     cooldown:
       default-days: 7
-    # typescript-eslint does not support TypeScript 7 yet.
     ignore:
+      # typescript-eslint does not support TypeScript 7 yet.
       - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # The types follow the Node.js 24 runtime.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/functions"
@@ -35,9 +38,12 @@ updates:
     multi-ecosystem-group: "weekly-dependencies"
     cooldown:
       default-days: 7
-    # typescript-eslint does not support TypeScript 7 yet.
     ignore:
+      # typescript-eslint does not support TypeScript 7 yet.
       - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # The types follow the Node.js 24 runtime.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/functions/models"
@@ -45,9 +51,12 @@ updates:
     multi-ecosystem-group: "weekly-dependencies"
     cooldown:
       default-days: 7
-    # typescript-eslint does not support TypeScript 7 yet.
     ignore:
+      # typescript-eslint does not support TypeScript 7 yet.
       - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # The types follow the Node.js 24 runtime.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/"
