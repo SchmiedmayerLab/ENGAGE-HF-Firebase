@@ -7,14 +7,14 @@
 //
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
+import { MockPhoneService } from "../services/message/phone/phoneService.mock.js";
+import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
+import { expectError } from "../tests/helpers.js";
 import {
   checkPhoneNumberVerification,
   deletePhoneNumber,
   startPhoneNumberVerification,
 } from "./phoneNumber.js";
-import { MockPhoneService } from "../services/message/phone/phoneService.mock.js";
-import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
-import { expectError } from "../tests/helpers.js";
 
 describeWithEmulators("PhoneNumber", (env) => {
   it("verifies phone number successfully", async () => {

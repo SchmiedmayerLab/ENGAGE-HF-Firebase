@@ -7,6 +7,10 @@
 //
 
 import { z } from "zod";
+import { dateTimeConverter } from "../helpers/dateConverter.js";
+import { Lazy } from "../helpers/lazy.js";
+import { optionalishDefault } from "../helpers/optionalish.js";
+import { SchemaConverter } from "../helpers/schemaConverter.js";
 import {
   userRegistrationConverter,
   userRegistrationInputConverter,
@@ -14,10 +18,6 @@ import {
   type UserSex,
 } from "./userRegistration.js";
 import { type UserType } from "./userType.js";
-import { dateTimeConverter } from "../helpers/dateConverter.js";
-import { Lazy } from "../helpers/lazy.js";
-import { optionalishDefault } from "../helpers/optionalish.js";
-import { SchemaConverter } from "../helpers/schemaConverter.js";
 
 export const userConverter = new Lazy(
   () =>

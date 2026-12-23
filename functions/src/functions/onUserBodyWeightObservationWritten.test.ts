@@ -16,8 +16,8 @@ import {
   UserObservationCollection,
   advanceDateByMinutes,
 } from "@schmiedmayerlab/engagehf-models";
-import { onUserBodyWeightObservationWritten } from "./onUserBodyWeightObservationWritten.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
+import { onUserBodyWeightObservationWritten } from "./onUserBodyWeightObservationWritten.js";
 
 describeWithEmulators("onUserBodyWeightObservationWritten", (env) => {
   let ownerId: string;

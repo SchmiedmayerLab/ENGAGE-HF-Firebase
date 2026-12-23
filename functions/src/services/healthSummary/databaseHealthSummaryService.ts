@@ -10,13 +10,13 @@ import {
   advanceDateByDays,
   type QuantityUnit,
 } from "@schmiedmayerlab/engagehf-models";
-import { type HealthSummaryService } from "./healthSummaryService.js";
 import {
   HealthSummaryData,
   type HealthSummaryVitals,
 } from "../../models/healthSummaryData.js";
 import { type PatientService } from "../patient/patientService.js";
 import { type UserService } from "../user/userService.js";
+import { type HealthSummaryService } from "./healthSummaryService.js";
 
 export class DefaultHealthSummaryService implements HealthSummaryService {
   // Properties

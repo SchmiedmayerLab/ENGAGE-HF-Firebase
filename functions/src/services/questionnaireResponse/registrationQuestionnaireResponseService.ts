@@ -12,7 +12,6 @@ import {
   type FHIRQuestionnaireResponse,
 } from "@schmiedmayerlab/engagehf-models";
 import { logger } from "firebase-functions/v2";
-import { QuestionnaireResponseService } from "./questionnaireResponseService.js";
 import { type Document } from "../database/databaseService.js";
 import { type MessageService } from "../message/messageService.js";
 import { type PatientService } from "../patient/patientService.js";
@@ -22,6 +21,7 @@ import {
 } from "../seeding/staticData/questionnaireFactory/questionnaireLinkIds.js";
 import { type UserService } from "../user/userService.js";
 import { type EgfrCalculator } from "./egfr/egfrCalculator.js";
+import { QuestionnaireResponseService } from "./questionnaireResponseService.js";
 
 export class RegistrationQuestionnaireResponseService extends QuestionnaireResponseService {
   // Properties

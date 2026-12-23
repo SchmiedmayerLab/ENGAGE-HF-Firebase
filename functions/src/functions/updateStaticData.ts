@@ -12,15 +12,15 @@ import {
   type UpdateStaticDataOutput,
 } from "@schmiedmayerlab/engagehf-models";
 import { type z } from "zod";
+import { Flags } from "../flags.js";
+import { UserRole } from "../services/credential/credential.js";
+import { getServiceFactory } from "../services/factory/getServiceFactory.js";
+import { type ServiceFactory } from "../services/factory/serviceFactory.js";
 import {
   privilegedServiceAccount,
   validatedOnCall,
   validatedOnRequest,
 } from "./helpers.js";
-import { Flags } from "../flags.js";
-import { UserRole } from "../services/credential/credential.js";
-import { getServiceFactory } from "../services/factory/getServiceFactory.js";
-import { type ServiceFactory } from "../services/factory/serviceFactory.js";
 
 export async function _updateStaticData(
   factory: ServiceFactory,

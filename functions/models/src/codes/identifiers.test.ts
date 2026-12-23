@@ -6,13 +6,13 @@
 // SPDX-License-Identifier: MIT
 //
 
+import { FHIRMedication } from "../fhir/fhirMedication.js";
 import { FHIRExtensionUrl } from "./codes.js";
 import {
   fhirIdentifierBase,
   fhirIdentifiersMatch,
   legacyFHIRIdentifiers,
 } from "./identifiers.js";
-import { FHIRMedication } from "../fhir/fhirMedication.js";
 
 describe("legacyFHIRIdentifiers", () => {
   it("maps an engage-hf.com identifier onto its pre-migration spellings", () => {

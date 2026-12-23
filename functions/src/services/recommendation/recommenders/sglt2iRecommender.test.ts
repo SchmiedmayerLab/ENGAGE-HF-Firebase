@@ -16,8 +16,6 @@ import {
   type SymptomScore,
   UserMedicationRecommendationType,
 } from "@schmiedmayerlab/engagehf-models";
-import { type Recommender } from "./recommender.js";
-import { Sglt2iRecommender } from "./sglt2iRecommender.js";
 import { type MedicationRequestContext } from "../../../models/medicationRequestContext.js";
 import { MockContraindicationService } from "../../../tests/mocks/contraindicationService.js";
 import { mockHealthSummaryData } from "../../../tests/mocks/healthSummaryData.js";
@@ -27,6 +25,8 @@ import { ContraindicationCategory } from "../../contraindication/contraindicatio
 import { getServiceFactory } from "../../factory/getServiceFactory.js";
 import { type MedicationService } from "../../medication/medicationService.js";
 import { type RecommendationVitals } from "../recommendationService.js";
+import { type Recommender } from "./recommender.js";
+import { Sglt2iRecommender } from "./sglt2iRecommender.js";
 
 describe("Sglt2iRecommender", () => {
   let medicationContraindication: (

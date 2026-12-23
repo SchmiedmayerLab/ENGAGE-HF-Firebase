@@ -7,10 +7,10 @@
 //
 
 import { z } from "zod";
-import { fhirQuantityConverter } from "./fhirQuantity.js";
 import { Lazy } from "../../helpers/lazy.js";
 import { optionalish } from "../../helpers/optionalish.js";
 import { SchemaConverter } from "../../helpers/schemaConverter.js";
+import { fhirQuantityConverter } from "./fhirQuantity.js";
 
 export const fhirRatioConverter = new Lazy(
   () =>

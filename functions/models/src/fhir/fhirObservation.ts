@@ -7,6 +7,13 @@
 //
 
 import { z } from "zod";
+import { CodingSystem, LoincCode } from "../codes/codes.js";
+import { QuantityUnit } from "../codes/quantityUnit.js";
+import { dateTimeConverter } from "../helpers/dateConverter.js";
+import { Lazy } from "../helpers/lazy.js";
+import { optionalish } from "../helpers/optionalish.js";
+import { SchemaConverter } from "../helpers/schemaConverter.js";
+import { type Observation } from "../types/observation.js";
 import {
   type FHIRCodeableConcept,
   fhirCodeableConceptConverter,
@@ -25,13 +32,6 @@ import {
   type FHIRQuantity,
   fhirQuantityConverter,
 } from "./baseTypes/fhirQuantity.js";
-import { CodingSystem, LoincCode } from "../codes/codes.js";
-import { QuantityUnit } from "../codes/quantityUnit.js";
-import { dateTimeConverter } from "../helpers/dateConverter.js";
-import { Lazy } from "../helpers/lazy.js";
-import { optionalish } from "../helpers/optionalish.js";
-import { SchemaConverter } from "../helpers/schemaConverter.js";
-import { type Observation } from "../types/observation.js";
 import {
   type FHIRReference,
   fhirReferenceConverter,

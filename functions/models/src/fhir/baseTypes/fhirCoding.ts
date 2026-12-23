@@ -7,10 +7,10 @@
 //
 
 import { z } from "zod";
-import { fhirElementConverter } from "./fhirElement.js";
 import { Lazy } from "../../helpers/lazy.js";
 import { optionalish } from "../../helpers/optionalish.js";
 import { SchemaConverter } from "../../helpers/schemaConverter.js";
+import { fhirElementConverter } from "./fhirElement.js";
 
 export const fhirCodingConverter = new Lazy(
   () =>

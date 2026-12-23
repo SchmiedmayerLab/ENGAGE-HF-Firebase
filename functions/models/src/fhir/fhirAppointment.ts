@@ -7,6 +7,12 @@
 //
 
 import { z } from "zod";
+import { FHIRExtensionUrl } from "../codes/codes.js";
+import { compactMap } from "../helpers/array.js";
+import { dateTimeConverter } from "../helpers/dateConverter.js";
+import { Lazy } from "../helpers/lazy.js";
+import { optionalish } from "../helpers/optionalish.js";
+import { SchemaConverter } from "../helpers/schemaConverter.js";
 import { fhirCodeableConceptConverter } from "./baseTypes/fhirCodeableConcept.js";
 import {
   FHIRResource,
@@ -14,12 +20,6 @@ import {
   type FHIRResourceInput,
 } from "./baseTypes/fhirElement.js";
 import { fhirReferenceConverter } from "./baseTypes/fhirReference.js";
-import { FHIRExtensionUrl } from "../codes/codes.js";
-import { compactMap } from "../helpers/array.js";
-import { dateTimeConverter } from "../helpers/dateConverter.js";
-import { Lazy } from "../helpers/lazy.js";
-import { optionalish } from "../helpers/optionalish.js";
-import { SchemaConverter } from "../helpers/schemaConverter.js";
 
 export enum FHIRAppointmentStatus {
   proposed = "proposed",

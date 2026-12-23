@@ -16,13 +16,13 @@ import {
 import { logger } from "firebase-functions";
 import 'jspdf-autotable' /* eslint-disable-line */
 import { type CellDef } from 'jspdf-autotable' /* eslint-disable-line */
+import { type HealthSummaryData } from "../models/healthSummaryData.js";
+import { Localizer } from "../services/localization/localizer.js";
 import { healthSummaryLocalization } from "./generate+localizations.js";
 import { generateChartSvg } from "./generateChart.js";
 import { generateSpeedometerSvg } from "./generateSpeedometer.js";
 import { healthSummaryKeyPointTexts } from "./keyPointsMessage.js";
 import { PdfGenerator } from "./pdfGenerator.js";
-import { type HealthSummaryData } from "../models/healthSummaryData.js";
-import { Localizer } from "../services/localization/localizer.js";
 
 export interface HealthSummaryOptions {
   languages: string[];

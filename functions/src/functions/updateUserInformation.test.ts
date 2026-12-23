@@ -7,9 +7,9 @@
 //
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
-import { updateUserInformation } from "./updateUserInformation.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { updateUserInformation } from "./updateUserInformation.js";
 
 describeWithEmulators("function: updateUserInformation", (env) => {
   it("updates user information successfully", async () => {

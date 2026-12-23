@@ -14,9 +14,9 @@ import {
   startPhoneNumberVerificationInputSchema,
   type StartPhoneNumberVerificationOutput,
 } from "@schmiedmayerlab/engagehf-models";
-import { privilegedServiceAccount, validatedOnCall } from "./helpers.js";
 import { Env } from "../env.js";
 import { getServiceFactory } from "../services/factory/getServiceFactory.js";
+import { privilegedServiceAccount, validatedOnCall } from "./helpers.js";
 
 export const startPhoneNumberVerification = validatedOnCall(
   "startPhoneNumberVerification",

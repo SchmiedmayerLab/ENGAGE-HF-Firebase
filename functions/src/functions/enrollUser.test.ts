@@ -22,9 +22,9 @@ import {
   UserObservationCollection,
   QuestionnaireReference,
 } from "@schmiedmayerlab/engagehf-models";
-import { enrollUser } from "./enrollUser.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { enrollUser } from "./enrollUser.js";
 
 describeWithEmulators("function: enrollUser", (env) => {
   it("fails to enroll a user without an invitation code", async () => {

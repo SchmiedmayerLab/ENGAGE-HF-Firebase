@@ -7,9 +7,9 @@
 //
 
 import { z } from "zod";
-import { localizedTextConverter, type LocalizedText } from "./localizedText.js";
 import { Lazy } from "../helpers/lazy.js";
 import { SchemaConverter } from "../helpers/schemaConverter.js";
+import { localizedTextConverter, type LocalizedText } from "./localizedText.js";
 
 export const medicationClassConverter = new Lazy(
   () =>

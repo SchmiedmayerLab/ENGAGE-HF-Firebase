@@ -7,6 +7,11 @@
 //
 
 import { z } from "zod";
+import { type FHIRExtensionUrl } from "../../codes/codes.js";
+import { fhirIdentifiersMatch } from "../../codes/identifiers.js";
+import { QuantityUnit } from "../../codes/quantityUnit.js";
+import { optionalish } from "../../helpers/optionalish.js";
+import { SchemaConverter } from "../../helpers/schemaConverter.js";
 import {
   fhirCodeableConceptConverter,
   type FHIRCodeableConcept,
@@ -16,11 +21,6 @@ import { type FHIRDosage, fhirDosageConverter } from "./fhirDosage.js";
 import { type FHIRMeta, fhirMetaConverter } from "./fhirMeta.js";
 import { fhirQuantityConverter } from "./fhirQuantity.js";
 import { type FHIRReference, fhirReferenceConverter } from "./fhirReference.js";
-import { type FHIRExtensionUrl } from "../../codes/codes.js";
-import { fhirIdentifiersMatch } from "../../codes/identifiers.js";
-import { QuantityUnit } from "../../codes/quantityUnit.js";
-import { optionalish } from "../../helpers/optionalish.js";
-import { SchemaConverter } from "../../helpers/schemaConverter.js";
 
 const fhirExtensionBaseConverter = new SchemaConverter({
   schema: z.object({

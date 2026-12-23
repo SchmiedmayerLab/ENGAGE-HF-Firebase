@@ -9,8 +9,6 @@
 import { Lazy } from "@schmiedmayerlab/engagehf-models";
 import admin from "firebase-admin";
 import { type AuthData } from "firebase-functions/v2/tasks";
-import { type ServiceFactoryOptions } from "./getServiceFactory.js";
-import { type ServiceFactory } from "./serviceFactory.js";
 import { Env } from "../../env.js";
 import { Flags } from "../../flags.js";
 import { DefaultContraindicationService } from "../contraindication/defaultContraindicationService.js";
@@ -44,6 +42,8 @@ import { StaticDataService } from "../seeding/staticData/staticDataService.js";
 import { TriggerService } from "../trigger/triggerService.js";
 import { DatabaseUserService } from "../user/databaseUserService.js";
 import { type UserService } from "../user/userService.js";
+import { type ServiceFactoryOptions } from "./getServiceFactory.js";
+import { type ServiceFactory } from "./serviceFactory.js";
 
 export class DefaultServiceFactory implements ServiceFactory {
   // Properties - Options

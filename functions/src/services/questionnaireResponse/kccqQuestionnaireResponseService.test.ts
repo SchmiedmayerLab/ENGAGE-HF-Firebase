@@ -7,11 +7,11 @@
 //
 
 import { UserMessageType, UserType } from "@schmiedmayerlab/engagehf-models";
-import { createKccqQuestionnaireResponse } from "./createKccqQuestionnaireResponse.js";
 import { _defaultSeed } from "../../functions/defaultSeed.js";
 import { onUserQuestionnaireResponseWritten } from "../../functions/onUserQuestionnaireResponseWritten.js";
 import { _updateStaticData } from "../../functions/updateStaticData.js";
 import { describeWithEmulators } from "../../tests/functions/testEnvironment.js";
+import { createKccqQuestionnaireResponse } from "./createKccqQuestionnaireResponse.js";
 
 describeWithEmulators("KccqQuestionnaireResponseService", (env) => {
   it("should be able to extract the kccq response from an Apple device", async () => {

@@ -11,13 +11,13 @@ import {
   MedicationReference,
   UserMedicationRecommendationType,
 } from "@schmiedmayerlab/engagehf-models";
-import { Recommender } from "./recommender.js";
 import { type MedicationRequestContext } from "../../../models/medicationRequestContext.js";
 import { ContraindicationCategory } from "../../contraindication/contraindicationService.js";
 import {
   type RecommendationInput,
   type RecommendationOutput,
 } from "../recommendationService.js";
+import { Recommender } from "./recommender.js";
 
 export class RasiRecommender extends Recommender {
   // Methods

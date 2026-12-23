@@ -7,10 +7,10 @@
 //
 
 import { z } from "zod";
-import { fhirCodingConverter } from "./fhirCoding.js";
 import { dateTimeConverter } from "../../helpers/dateConverter.js";
 import { optionalish } from "../../helpers/optionalish.js";
 import { SchemaConverter } from "../../helpers/schemaConverter.js";
+import { fhirCodingConverter } from "./fhirCoding.js";
 
 export const fhirMetaConverter = new SchemaConverter({
   schema: z.object({

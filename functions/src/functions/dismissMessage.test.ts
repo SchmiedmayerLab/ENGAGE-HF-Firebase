@@ -11,9 +11,9 @@ import {
   UserMessage,
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import { dismissMessage } from "./dismissMessage.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { dismissMessage } from "./dismissMessage.js";
 
 describeWithEmulators("function: dismissMessage", (env) => {
   it("should fail dismissing a non-dismissible message", async () => {

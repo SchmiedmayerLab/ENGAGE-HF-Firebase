@@ -7,9 +7,9 @@
 //
 
 import { z } from "zod";
-import { updateStaticDataInputSchema } from "./updateStaticData.js";
 import { dateTimeConverter } from "../helpers/dateConverter.js";
 import { optionalish, optionalishDefault } from "../helpers/optionalish.js";
+import { updateStaticDataInputSchema } from "./updateStaticData.js";
 
 export enum DebugDataComponent {
   invitations = "invitations",

@@ -8,10 +8,10 @@
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
 import { logger } from "firebase-functions";
-import { exportHealthSummary } from "./exportHealthSummary.js";
-import { shareHealthSummary } from "./shareHealthSummary.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { exportHealthSummary } from "./exportHealthSummary.js";
+import { shareHealthSummary } from "./shareHealthSummary.js";
 
 describeWithEmulators("function: exportHealthSummary", (env) => {
   it("exports health summary for authenticated user", async () => {

@@ -7,6 +7,11 @@
 //
 
 import { z } from "zod";
+import { CodingSystem, FHIRExtensionUrl } from "../codes/codes.js";
+import { QuantityUnit } from "../codes/quantityUnit.js";
+import { Lazy } from "../helpers/lazy.js";
+import { optionalish } from "../helpers/optionalish.js";
+import { SchemaConverter } from "../helpers/schemaConverter.js";
 import {
   type FHIRCodeableConcept,
   fhirCodeableConceptConverter,
@@ -19,11 +24,6 @@ import {
 } from "./baseTypes/fhirElement.js";
 import { fhirRatioConverter } from "./baseTypes/fhirRatio.js";
 import { type FHIRReference } from "./baseTypes/fhirReference.js";
-import { CodingSystem, FHIRExtensionUrl } from "../codes/codes.js";
-import { QuantityUnit } from "../codes/quantityUnit.js";
-import { Lazy } from "../helpers/lazy.js";
-import { optionalish } from "../helpers/optionalish.js";
-import { SchemaConverter } from "../helpers/schemaConverter.js";
 
 export const fhirMedicationIngredientConverter = new Lazy(
   () =>

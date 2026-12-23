@@ -12,8 +12,8 @@ import {
   UserMessageType,
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import { dismissMessages } from "./dismissMessages.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
+import { dismissMessages } from "./dismissMessages.js";
 
 describeWithEmulators("function: dismissMessages", (env) => {
   it("should dismiss only specified messages when messageIds are provided", async () => {

@@ -12,12 +12,12 @@ import {
   type FHIRReference,
   type MedicationClass,
 } from "@schmiedmayerlab/engagehf-models";
-import { type MedicationService } from "./medicationService.js";
 import { type MedicationRequestContext } from "../../models/medicationRequestContext.js";
 import {
   type Document,
   type DatabaseService,
 } from "../database/databaseService.js";
+import { type MedicationService } from "./medicationService.js";
 
 export class DatabaseMedicationService implements MedicationService {
   // Properties

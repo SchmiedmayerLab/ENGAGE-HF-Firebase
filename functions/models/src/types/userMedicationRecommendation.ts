@@ -7,7 +7,6 @@
 //
 
 import { z } from "zod";
-import { localizedTextConverter } from "./localizedText.js";
 import {
   type FHIRReference,
   fhirReferenceConverter,
@@ -15,6 +14,7 @@ import {
 import { Lazy } from "../helpers/lazy.js";
 import { optionalish } from "../helpers/optionalish.js";
 import { SchemaConverter } from "../helpers/schemaConverter.js";
+import { localizedTextConverter } from "./localizedText.js";
 
 export enum UserMedicationRecommendationType {
   improvementAvailable = "improvementAvailable",

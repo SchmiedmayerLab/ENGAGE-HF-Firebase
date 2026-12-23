@@ -7,8 +7,8 @@
 //
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
-import { getUsersInformation } from "./getUsersInformation.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
+import { getUsersInformation } from "./getUsersInformation.js";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */

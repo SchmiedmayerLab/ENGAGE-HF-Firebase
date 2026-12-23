@@ -6,8 +6,8 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { SymptomScoreCalculator } from "./symptomScoreCalculator.js";
 import { readCsv } from "../../../tests/helpers/csv.js";
+import { SymptomScoreCalculator } from "./symptomScoreCalculator.js";
 
 describe("DefaultSymptomScoreCalculator", () => {
   it("correctly computes symptom scores", () => {

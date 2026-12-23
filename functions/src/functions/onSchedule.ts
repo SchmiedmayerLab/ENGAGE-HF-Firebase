@@ -7,9 +7,9 @@
 //
 
 import { onSchedule } from "firebase-functions/v2/scheduler";
-import { privilegedServiceAccount } from "./helpers.js";
 import { Env } from "../env.js";
 import { getServiceFactory } from "../services/factory/getServiceFactory.js";
+import { privilegedServiceAccount } from "./helpers.js";
 
 export const onScheduleEveryMorning = onSchedule(
   {
