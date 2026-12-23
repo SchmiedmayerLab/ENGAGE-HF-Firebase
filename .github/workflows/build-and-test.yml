@@ -73,7 +73,9 @@ jobs:
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
-          files: functions/coverage/lcov.info
+          # The search would add the coverage of the models package tests.
+          files: functions/coverage/lcov.info,functions/coverage/coverage-final.json,functions/coverage/clover.xml
+          disable_search: true
           fail_ci_if_error: false
           token: ${{ secrets.CODECOV_TOKEN }}
     permissions:
