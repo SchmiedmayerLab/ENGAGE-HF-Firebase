@@ -9,6 +9,8 @@
 import {
   defaultSeedInputSchema,
   exportHealthSummaryInputSchema,
+  fhirExtensionConverter,
+  FHIRMedicationRequest,
   FHIRObservation,
   fhirObservationConverter,
   fhirQuantityConverter,
@@ -105,6 +107,31 @@ describe("stored formats", () => {
       valueDecimal: 1.5,
     });
     expect(schema.parse(encode(response))).toEqual(response);
+  });
+
+  it("decodes extensions with nested medication requests", () => {
+    const { schema, encode } = fhirExtensionConverter.value;
+    const stored = (reference: unknown) => ({
+      url: "outer",
+      valueCodeableConcept: { text: "Concept", coding: null },
+      valueMedicationRequest: {
+        resourceType: "MedicationRequest",
+        medicationReference: { reference },
+        extension: [{ url: "inner", valueString: "Text" }],
+      },
+    });
+
+    const extension = schema.parse(stored("medications/1"));
+    expect(extension.valueCodeableConcept?.text).toBe("Concept");
+    const request = extension.valueMedicationRequest;
+    expect(request).toBeInstanceOf(FHIRMedicationRequest);
+    expect(request?.medicationReference?.reference).toBe("medications/1");
+    expect(request?.extension?.at(0)?.valueString).toBe("Text");
+    expect(schema.parse(encode(extension))).toEqual(extension);
+
+    expect(schema.safeParse(stored(1)).error?.issues).toMatchObject([
+      { code: "invalid_union", path: ["valueMedicationRequest"] },
+    ]);
   });
 
   it("decodes infinite numbers", () => {
