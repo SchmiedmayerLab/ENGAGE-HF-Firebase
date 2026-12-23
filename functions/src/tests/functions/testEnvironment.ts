@@ -21,10 +21,7 @@ import {
 } from "firebase-admin/firestore";
 import { type CloudFunction, type Change, logger } from "firebase-functions";
 import { type FirestoreEvent } from "firebase-functions/firestore";
-import {
-  type CallableFunction,
-  type CallableRequest,
-} from "firebase-functions/v2/https";
+import { type CallableFunction } from "firebase-functions/v2/https";
 import firebaseFunctionsTest from "firebase-functions-test";
 import { type DeepPartial } from "firebase-functions-test/lib/cloudevent/types.js";
 import { CollectionsService } from "../../services/database/collections.js";
@@ -93,7 +90,7 @@ export class EmulatorTestEnvironment {
     auth: { uid?: string; token?: object },
   ): Promise<Output> {
     const wrapped = this.wrapper.wrap(func);
-    return wrapped({
+    return await wrapped({
       data: input,
       auth: {
         uid: auth.uid,
@@ -101,7 +98,7 @@ export class EmulatorTestEnvironment {
           ...(auth.token ?? {}),
         },
       },
-    } as unknown as CallableRequest<Input>);
+    });
   }
 
   async deleteWithTrigger<Model, Params>(
@@ -164,19 +161,16 @@ export class EmulatorTestEnvironment {
     await this.auth.deleteUsers(usersResult.users.map((user) => user.uid));
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
-  createChange<T extends Record<string, any>>(
+  createChange(
     path: string,
-    before: T | undefined,
-    after: T | undefined,
+    before: DocumentData | undefined,
+    after: DocumentData | undefined,
   ): Change<DocumentSnapshot> {
-    /* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment */
-    const beforeSnapshot: DocumentSnapshot<T> =
+    const beforeSnapshot: DocumentSnapshot =
       before !== undefined ?
         this.wrapper.firestore.makeDocumentSnapshot(before, path)
       : this.createEmptyDocumentSnapshot(path);
-    /* eslint-disable-next-line @typescript-eslint/no-unsafe-assignment */
-    const afterSnapshot: DocumentSnapshot<T> =
+    const afterSnapshot: DocumentSnapshot =
       after !== undefined ?
         this.wrapper.firestore.makeDocumentSnapshot(after, path)
       : this.createEmptyDocumentSnapshot(path);
@@ -238,6 +232,7 @@ export class EmulatorTestEnvironment {
   // Helpers
 
   private createEmptyDocumentSnapshot(path: string): DocumentSnapshot {
+    /* eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment */
     return {
       exists: false,
       id: path.split("/").at(-1) ?? path,

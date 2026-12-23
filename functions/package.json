@@ -28,7 +28,7 @@
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "@schmiedmayerlab/engagehf-models": "file:models",
-    "archiver": "^7.0.1",
+    "archiver": "^8.0.0",
     "d3": "^7.9.0",
     "firebase-admin": "^13.8",
     "firebase-functions": "^7.2.5",
@@ -39,9 +39,9 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^5.0.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@schmiedmayerlab/grove-configurations": "^0.1.1",
-    "@types/archiver": "^7.0.0",
+    "@types/archiver": "^8.0.0",
     "@types/d3": "^7.4.3",
     "@types/jest": "^30.0.0",
     "@types/jsdom": "^21.1.7",
@@ -49,7 +49,7 @@
     "@types/sinon": "^21.0.1",
     "@types/yauzl-promise": "^4.0.1",
     "eslint": "^10.8.0",
-    "firebase-functions-test": "^3.4",
+    "firebase-functions-test": "^4.0.0",
     "jest": "^30.3.0",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.0",
@@ -58,6 +58,18 @@
     "ts-node": "^10.9",
     "typescript": "^6.0.3",
     "yauzl-promise": "^4.0.0"
+  },
+  "//overrides": [
+    "glob, minimatch: test-exclude 7 and jest 30 request vulnerable major versions, as does readdir-glob 3 (through archiver).",
+    "parse5: jsdom 26 requests parse5 7, which has no fix.",
+    "uuid: the Google API clients of firebase-admin 13 request uuid 9.",
+    "Keep package.json and functions/package.json in sync. Remove an entry once `npm audit` stays clean without it."
+  ],
+  "overrides": {
+    "glob@>=9.0.0 <14.0.6": "14.0.9",
+    "minimatch@>=7.0.0 <11.0.10": "11.0.13",
+    "parse5@>=7.0.0 <8.1.1": "8.1.1",
+    "uuid@<11.1.1": "11.1.1"
   },
   "private": true
 }

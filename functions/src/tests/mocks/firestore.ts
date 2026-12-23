@@ -388,6 +388,7 @@ class MockFirestoreConvertedDocRef<T> extends MockFirestoreDocRef {
       data: () => data,
     };
     result.data = () =>
+      /* eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment */
       this.converter.fromFirestore(clone as QueryDocumentSnapshot);
     return result;
   }

@@ -30,6 +30,7 @@ export class MockAuth {
     if (user === undefined) {
       throw new Error("User not found");
     }
+    /* eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment */
     const updatedUser: UserRecord = {
       /* eslint-disable-next-line @typescript-eslint/no-misused-spread */
       ...user,
