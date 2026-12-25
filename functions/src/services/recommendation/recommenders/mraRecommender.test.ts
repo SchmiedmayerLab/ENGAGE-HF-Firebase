@@ -15,8 +15,6 @@ import {
   QuantityUnit,
   UserMedicationRecommendationType,
 } from "@schmiedmayerlab/engagehf-models";
-import { MraRecommender } from "./mraRecommender.js";
-import { type Recommender } from "./recommender.js";
 import { type MedicationRequestContext } from "../../../models/medicationRequestContext.js";
 import { MockContraindicationService } from "../../../tests/mocks/contraindicationService.js";
 import { mockRecommendationVitals } from "../../../tests/mocks/recommendationVitals.js";
@@ -25,6 +23,8 @@ import { ContraindicationCategory } from "../../contraindication/contraindicatio
 import { getServiceFactory } from "../../factory/getServiceFactory.js";
 import { type MedicationService } from "../../medication/medicationService.js";
 import { type RecommendationVitals } from "../recommendationService.js";
+import { MraRecommender } from "./mraRecommender.js";
+import { type Recommender } from "./recommender.js";
 
 describe("MraRecommender", () => {
   let medicationContraindication: (

@@ -11,10 +11,10 @@ import {
   userDeviceConverter,
   UserDevicePlatform,
 } from "@schmiedmayerlab/engagehf-models";
-import { registerDevice } from "./registerDevice.js";
-import { unregisterDevice } from "./unregisterDevice.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { registerDevice } from "./registerDevice.js";
+import { unregisterDevice } from "./unregisterDevice.js";
 
 describeWithEmulators("function: registerDevice", (env) => {
   const userDevice = new UserDevice({

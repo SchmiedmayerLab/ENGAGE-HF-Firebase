@@ -14,11 +14,11 @@ import {
   MedicationReference,
 } from "@schmiedmayerlab/engagehf-models";
 import { logger } from "firebase-functions";
+import { medicationClassReference } from "../../models/medicationRequestContext.js";
 import {
   ContraindicationCategory,
   type ContraindicationService,
 } from "./contraindicationService.js";
-import { medicationClassReference } from "../../models/medicationRequestContext.js";
 
 interface ContraindicationRecord {
   category: ContraindicationCategory;
@@ -112,7 +112,8 @@ export class DefaultContraindicationService implements ContraindicationService {
           type: contraindication.type,
           criticality: contraindication.criticality,
         });
-        if (isRelevant(record)) category = Math.max(category, record.category);
+        if (isRelevant(record) && record.category > category)
+          category = record.category;
       }
     }
     return category;

@@ -14,18 +14,18 @@ import {
   type Invitation,
   type Organization,
   User,
-  type UserAuth,
+  UserAuth,
   type UserSex,
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
 import { type Auth } from "firebase-admin/auth";
 import { type UserRecord } from "firebase-functions/v1/auth";
 import { https, logger } from "firebase-functions/v2";
-import { type UserService } from "./userService.js";
 import {
   type Document,
   type DatabaseService,
 } from "../database/databaseService.js";
+import { type UserService } from "./userService.js";
 
 export class DatabaseUserService implements UserService {
   // Properties
@@ -44,12 +44,12 @@ export class DatabaseUserService implements UserService {
 
   async getAuth(userId: string): Promise<UserAuth> {
     const authUser = await this.auth.getUser(userId);
-    return {
+    return new UserAuth({
       displayName: authUser.displayName,
       email: authUser.email,
       phoneNumber: authUser.phoneNumber,
       photoURL: authUser.photoURL,
-    };
+    });
   }
 
   async updateAuth(userId: string, auth: UserAuth): Promise<void> {

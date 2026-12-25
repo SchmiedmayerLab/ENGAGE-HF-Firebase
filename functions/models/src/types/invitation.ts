@@ -7,14 +7,14 @@
 //
 
 import { z } from "zod";
+import { Lazy } from "../helpers/lazy.js";
+import { optionalish } from "../helpers/optionalish.js";
+import { SchemaConverter } from "../helpers/schemaConverter.js";
 import { userAuthConverter, type UserAuth } from "./userAuth.js";
 import {
   userRegistrationConverter,
   type UserRegistration,
 } from "./userRegistration.js";
-import { Lazy } from "../helpers/lazy.js";
-import { optionalish } from "../helpers/optionalish.js";
-import { SchemaConverter } from "../helpers/schemaConverter.js";
 
 export const invitationConverter = new Lazy(
   () =>

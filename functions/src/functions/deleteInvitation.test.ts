@@ -14,9 +14,9 @@ import {
   UserRegistration,
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import { deleteInvitation } from "./deleteInvitation.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { deleteInvitation } from "./deleteInvitation.js";
 
 describeWithEmulators("function: deleteInvitation", (env) => {
   it("deletes an invitation successfully", async () => {

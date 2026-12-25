@@ -6,8 +6,8 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { RxNormApi } from "./rxNormApi.js";
 import { TestFlags } from "../../../../tests/testFlags.js";
+import { RxNormApi } from "./rxNormApi.js";
 
 describe("RxNormApi", () => {
   if (!TestFlags.connectsToRxNormApi) {

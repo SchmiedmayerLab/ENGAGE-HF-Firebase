@@ -7,8 +7,8 @@
 //
 
 import { type FHIRQuestionnaireResponse } from "@schmiedmayerlab/engagehf-models";
-import { QuestionnaireResponseService } from "./questionnaireResponseService.js";
 import { type Document } from "../database/databaseService.js";
+import { QuestionnaireResponseService } from "./questionnaireResponseService.js";
 
 export class MultiQuestionnaireResponseService extends QuestionnaireResponseService {
   // Properties

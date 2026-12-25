@@ -13,10 +13,10 @@ import {
 } from "@schmiedmayerlab/engagehf-models";
 import admin from "firebase-admin";
 import { https } from "firebase-functions";
-import { type MessageService } from "./messageService.js";
 import { cleanupMocks, setupMockFirebase } from "../../tests/setup.js";
 import { CollectionsService } from "../database/collections.js";
 import { getServiceFactory } from "../factory/getServiceFactory.js";
+import { type MessageService } from "./messageService.js";
 
 describe("DefaultMessageService", () => {
   let collectionsService: CollectionsService;

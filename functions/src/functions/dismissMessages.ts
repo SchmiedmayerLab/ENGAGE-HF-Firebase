@@ -10,9 +10,9 @@ import {
   dismissMessagesInputSchema,
   type DismissMessagesOutput,
 } from "@schmiedmayerlab/engagehf-models";
-import { validatedOnCall } from "./helpers.js";
 import { UserRole } from "../services/credential/credential.js";
 import { getServiceFactory } from "../services/factory/getServiceFactory.js";
+import { validatedOnCall } from "./helpers.js";
 
 export const dismissMessages = validatedOnCall(
   "dismissMessages",

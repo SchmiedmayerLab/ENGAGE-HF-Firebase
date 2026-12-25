@@ -9,8 +9,8 @@
 import { type SymptomScore } from "@schmiedmayerlab/engagehf-models";
 import * as d3 from "d3";
 import { JSDOM } from "jsdom";
-import { type healthSummaryLocalization } from "./generate+localizations.js";
 import { type Localizer } from "../services/localization/localizer.js";
+import { type healthSummaryLocalization } from "./generate+localizations.js";
 
 interface SpeedometerMarker {
   percentage: number;

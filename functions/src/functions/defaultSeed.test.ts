@@ -14,8 +14,8 @@ import {
   UserType,
   UserObservationCollection,
 } from "@schmiedmayerlab/engagehf-models";
-import { _defaultSeed } from "./defaultSeed.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
+import { _defaultSeed } from "./defaultSeed.js";
 
 describeWithEmulators("function: defaultSeed", (env) => {
   it("seeds the database successfully", async () => {

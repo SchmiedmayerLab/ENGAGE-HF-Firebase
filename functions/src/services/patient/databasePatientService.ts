@@ -31,13 +31,13 @@ import {
   type QueryDocumentSnapshot,
   type Transaction,
 } from "firebase-admin/firestore";
-import { type PatientService } from "./patientService.js";
 import { type CollectionsService } from "../database/collections.js";
 import {
   type Document,
   type DatabaseService,
   type ReplaceDiff,
 } from "../database/databaseService.js";
+import { type PatientService } from "./patientService.js";
 
 export class DatabasePatientService implements PatientService {
   // Properties

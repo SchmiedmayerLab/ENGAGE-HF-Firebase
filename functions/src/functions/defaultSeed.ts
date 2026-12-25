@@ -15,18 +15,18 @@ import {
 } from "@schmiedmayerlab/engagehf-models";
 import { logger } from "firebase-functions";
 import { type z } from "zod";
-import {
-  privilegedServiceAccount,
-  validatedOnCall,
-  validatedOnRequest,
-} from "./helpers.js";
-import { _updateStaticData } from "./updateStaticData.js";
 import { Flags } from "../flags.js";
 import { UserRole } from "../services/credential/credential.js";
 import { getServiceFactory } from "../services/factory/getServiceFactory.js";
 import { type ServiceFactory } from "../services/factory/serviceFactory.js";
 import { type DebugDataService } from "../services/seeding/debugData/debugDataService.js";
 import { type TriggerService } from "../services/trigger/triggerService.js";
+import {
+  privilegedServiceAccount,
+  validatedOnCall,
+  validatedOnRequest,
+} from "./helpers.js";
+import { _updateStaticData } from "./updateStaticData.js";
 
 async function _seedClinicianCollections(input: {
   debugData: DebugDataService;

@@ -11,9 +11,9 @@ import {
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
 import { type z } from "zod";
-import { createInvitation } from "./createInvitation.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { createInvitation } from "./createInvitation.js";
 
 describeWithEmulators("function: createInvitation", (env) => {
   it("should create an invitation for a clinician", async () => {

@@ -13,8 +13,6 @@ import {
   UserMessageType,
   type FHIRQuestionnaireResponse,
 } from "@schmiedmayerlab/engagehf-models";
-import { QuestionnaireResponseService } from "./questionnaireResponseService.js";
-import { type SymptomScoreCalculator } from "./symptomScore/symptomScoreCalculator.js";
 import { type Document } from "../database/databaseService.js";
 import { type MessageService } from "../message/messageService.js";
 import { type PatientService } from "../patient/patientService.js";
@@ -23,6 +21,8 @@ import {
   QuestionnaireLinkId,
 } from "../seeding/staticData/questionnaireFactory/questionnaireLinkIds.js";
 import { type UserService } from "../user/userService.js";
+import { QuestionnaireResponseService } from "./questionnaireResponseService.js";
+import { type SymptomScoreCalculator } from "./symptomScore/symptomScoreCalculator.js";
 
 export class KccqQuestionnaireResponseService extends QuestionnaireResponseService {
   // Properties

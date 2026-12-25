@@ -7,11 +7,11 @@
 //
 
 import { z } from "zod";
-import { UserType } from "./userType.js";
 import { dateConverter } from "../helpers/dateConverter.js";
 import { Lazy } from "../helpers/lazy.js";
 import { optionalish, optionalishDefault } from "../helpers/optionalish.js";
 import { SchemaConverter } from "../helpers/schemaConverter.js";
+import { UserType } from "./userType.js";
 
 export enum UserSex {
   male = "male",

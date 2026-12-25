@@ -23,9 +23,9 @@ import {
   type UserObservationCollection,
   type UserShareCode,
 } from "@schmiedmayerlab/engagehf-models";
-import { type PatientService } from "./patientService.js";
 import { mockQuestionnaireResponse } from "../../tests/mocks/questionnaireResponse.js";
 import { type Document } from "../database/databaseService.js";
+import { type PatientService } from "./patientService.js";
 
 /* eslint-disable @typescript-eslint/require-await */
 /* eslint-disable @typescript-eslint/no-unused-vars */

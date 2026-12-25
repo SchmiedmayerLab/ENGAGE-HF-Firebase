@@ -21,6 +21,7 @@ import {
   VideoSection,
 } from "@schmiedmayerlab/engagehf-models";
 import { z } from "zod";
+import { type DatabaseService } from "../../database/databaseService.js";
 import { SeedingService } from "../seedingService.js";
 import { DataUpdateQuestionnaireFactory } from "./questionnaireFactory/dataUpdateQuestionnaireFactory.js";
 import { KccqQuestionnaireFactory } from "./questionnaireFactory/kccqQuestionnaireFactory.js";
@@ -29,7 +30,6 @@ import {
   medicationClassSpecificationSchema,
   type RxNormService,
 } from "./rxNorm/rxNormService.js";
-import { type DatabaseService } from "../../database/databaseService.js";
 
 export class StaticDataService extends SeedingService {
   // Properties

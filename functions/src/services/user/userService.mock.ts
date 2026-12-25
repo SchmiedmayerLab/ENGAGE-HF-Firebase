@@ -10,13 +10,13 @@ import {
   Invitation,
   Organization,
   User,
-  type UserAuth,
+  UserAuth,
   UserRegistration,
   type UserSex,
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import { type UserService } from "./userService.js";
 import { type Document } from "../database/databaseService.js";
+import { type UserService } from "./userService.js";
 
 /* eslint-disable @typescript-eslint/require-await */
 /* eslint-disable @typescript-eslint/no-unused-vars */
@@ -27,17 +27,17 @@ export class MockUserService implements UserService {
   async getAuth(userId: string): Promise<UserAuth> {
     switch (userId) {
       case "mockClinician":
-        return {
+        return new UserAuth({
           displayName: "Dr. XXX",
-        };
+        });
       case "mockUser":
-        return {
+        return new UserAuth({
           displayName: "John Doe",
-        };
+        });
       default:
-        return {
+        return new UserAuth({
           displayName: "Unknown",
-        };
+        });
     }
   }
 

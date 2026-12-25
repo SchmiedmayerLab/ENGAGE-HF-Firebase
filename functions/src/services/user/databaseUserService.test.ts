@@ -8,11 +8,11 @@
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
 import admin from "firebase-admin";
-import { type UserService } from "./userService.js";
 import { type MockFirestore } from "../../tests/mocks/firestore.js";
 import { cleanupMocks, setupMockFirebase } from "../../tests/setup.js";
 import { CollectionsService } from "../database/collections.js";
 import { getServiceFactory } from "../factory/getServiceFactory.js";
+import { type UserService } from "./userService.js";
 
 describe("DatabaseUserService", () => {
   let mockFirestore: MockFirestore;

@@ -10,8 +10,8 @@ import {
   unregisterDeviceInputSchema,
   type UnregisterDeviceOutput,
 } from "@schmiedmayerlab/engagehf-models";
-import { validatedOnCall } from "./helpers.js";
 import { getServiceFactory } from "../services/factory/getServiceFactory.js";
+import { validatedOnCall } from "./helpers.js";
 
 export const unregisterDevice = validatedOnCall(
   "unregisterDevice",

@@ -23,12 +23,12 @@ import {
 } from "firebase-admin/firestore";
 import { type Messaging, type TokenMessage } from "firebase-admin/messaging";
 import { https, logger } from "firebase-functions";
-import { type MessageService } from "./messageService.js";
 import {
   type Document,
   type DatabaseService,
 } from "../database/databaseService.js";
 import { type UserService } from "../user/userService.js";
+import { type MessageService } from "./messageService.js";
 import { type PhoneService } from "./phone/phoneService.js";
 
 export class DefaultMessageService implements MessageService {

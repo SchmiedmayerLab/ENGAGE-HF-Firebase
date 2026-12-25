@@ -7,9 +7,9 @@
 //
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
-import { enableUser } from "./enableUser.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { enableUser } from "./enableUser.js";
 
 describeWithEmulators("function: enableUser", (env) => {
   it("enables a disabled user", async () => {

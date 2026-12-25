@@ -8,9 +8,9 @@
 
 import assert from "assert";
 import fs from "fs";
-import { generateChartSvg } from "./generateChart.js";
 import { mockHealthSummaryData } from "../tests/mocks/healthSummaryData.js";
 import { TestFlags } from "../tests/testFlags.js";
+import { generateChartSvg } from "./generateChart.js";
 
 describe("generateChart", () => {
   it("should generate the same chart on mock data", async () => {

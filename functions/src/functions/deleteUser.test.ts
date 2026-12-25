@@ -11,9 +11,9 @@ import {
   FHIRAppointmentStatus,
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import { deleteUser } from "./deleteUser.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { expectError } from "../tests/helpers.js";
+import { deleteUser } from "./deleteUser.js";
 
 describeWithEmulators("function: deleteUser", (env) => {
   it("should not allow deleting user without claims", async () => {

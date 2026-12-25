@@ -7,6 +7,7 @@
 //
 
 import { LocalizedText } from "@schmiedmayerlab/engagehf-models";
+import { readCsv } from "../tests/helpers/csv.js";
 import {
   HealthSummaryDizzinessCategory,
   type HealthSummaryKeyPointMessage,
@@ -16,7 +17,6 @@ import {
   HealthSummarySymptomScoreCategory,
   HealthSummaryWeightCategory,
 } from "./keyPointsMessage.js";
-import { readCsv } from "../tests/helpers/csv.js";
 
 describe("keyPointsMessage", () => {
   it("should generate the key point message json", () => {

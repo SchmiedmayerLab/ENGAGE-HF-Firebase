@@ -17,6 +17,12 @@ module.exports = [
     rules: {
       // FHIR's recursive schema graph intentionally mirrors the specification.
       'import-x/no-cycle': 'off',
+      // Node.js resolves the compiled ES modules only with the .js extension.
+      'import-x/extensions': [
+        'error',
+        'ignorePackages',
+        { ts: 'never', js: 'always' },
+      ],
     },
   },
   {

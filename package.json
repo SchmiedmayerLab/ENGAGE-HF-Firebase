@@ -15,5 +15,17 @@
     "functions",
     "functions/models"
   ],
-  "packageManager": "npm@11.19.0"
+  "packageManager": "npm@11.19.0",
+  "//overrides": [
+    "glob, minimatch: test-exclude 7 and jest 30 request vulnerable major versions, as does readdir-glob 3 (through archiver).",
+    "parse5: jsdom 26 requests parse5 7, which has no fix.",
+    "uuid: the Google API clients of firebase-admin 13 request uuid 9.",
+    "Keep package.json and functions/package.json in sync. Remove an entry once `npm audit` stays clean without it."
+  ],
+  "overrides": {
+    "glob@>=9.0.0 <14.0.6": "^14.0.9",
+    "minimatch@>=7.0.0 <11.0.10": "^11.0.13",
+    "parse5@>=7.0.0 <8.1.1": "^8.1.1",
+    "uuid@<11.1.1": "^11.1.1"
+  }
 }

@@ -15,9 +15,9 @@ import {
   LocalizedText,
   StaticDataComponent,
 } from "@schmiedmayerlab/engagehf-models";
-import { _updateStaticData } from "./updateStaticData.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
 import { TestFlags } from "../tests/testFlags.js";
+import { _updateStaticData } from "./updateStaticData.js";
 
 describeWithEmulators("function: updateStaticData", (env) => {
   it("updates static data successfully", async () => {

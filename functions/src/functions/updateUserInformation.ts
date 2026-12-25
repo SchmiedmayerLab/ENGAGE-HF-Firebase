@@ -11,9 +11,9 @@ import {
   type UpdateUserInformationOutput,
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import { privilegedServiceAccount, validatedOnCall } from "./helpers.js";
 import { UserRole } from "../services/credential/credential.js";
 import { getServiceFactory } from "../services/factory/getServiceFactory.js";
+import { privilegedServiceAccount, validatedOnCall } from "./helpers.js";
 
 export const updateUserInformation = validatedOnCall(
   "updateUserInformation",

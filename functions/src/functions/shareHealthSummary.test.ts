@@ -8,8 +8,8 @@
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
 import { logger } from "firebase-functions";
-import { shareHealthSummary } from "./shareHealthSummary.js";
 import { describeWithEmulators } from "../tests/functions/testEnvironment.js";
+import { shareHealthSummary } from "./shareHealthSummary.js";
 
 describeWithEmulators("function: shareHealthSummary", (env) => {
   it("should create a new share code for patient", async () => {

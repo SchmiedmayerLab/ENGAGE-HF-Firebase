@@ -1,6 +1,6 @@
-FROM node:22-bullseye-slim
+FROM node:24-trixie-slim
 
-RUN apt update -y && apt install -y openjdk-11-jdk bash curl
+RUN apt update -y && apt install -y openjdk-25-jdk bash curl
 
 RUN npm install -g firebase-tools
 

@@ -7,6 +7,11 @@
 //
 
 import { z } from "zod";
+import { CodingSystem } from "../codes/codes.js";
+import { type MedicationReference } from "../codes/references.js";
+import { Lazy } from "../helpers/lazy.js";
+import { optionalish } from "../helpers/optionalish.js";
+import { SchemaConverter } from "../helpers/schemaConverter.js";
 import {
   fhirCodeableConceptConverter,
   type FHIRCodeableConcept,
@@ -16,11 +21,6 @@ import {
   fhirResourceConverter,
   type FHIRResourceInput,
 } from "./baseTypes/fhirElement.js";
-import { CodingSystem } from "../codes/codes.js";
-import { type MedicationReference } from "../codes/references.js";
-import { Lazy } from "../helpers/lazy.js";
-import { optionalish } from "../helpers/optionalish.js";
-import { SchemaConverter } from "../helpers/schemaConverter.js";
 
 export enum FHIRAllergyIntoleranceType {
   allergy = "allergy",

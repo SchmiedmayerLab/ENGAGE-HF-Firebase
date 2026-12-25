@@ -7,10 +7,10 @@
 //
 
 import fs from "fs";
-import { generateHealthSummary } from "./generate.js";
 import { type HealthSummaryData } from "../models/healthSummaryData.js";
 import { mockHealthSummaryData } from "../tests/mocks/healthSummaryData.js";
 import { TestFlags } from "../tests/testFlags.js";
+import { generateHealthSummary } from "./generate.js";
 
 describe("generateHealthSummary", () => {
   function comparePdf(actual: Buffer, expected: Buffer): boolean {

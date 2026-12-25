@@ -14,14 +14,15 @@ import {
   type Observation,
   QuantityUnit,
   SymptomScore,
+  UserMedicationRecommendation,
   UserMedicationRecommendationType,
 } from "@schmiedmayerlab/engagehf-models";
-import { type HealthSummaryService } from "./healthSummaryService.js";
 import {
   HealthSummaryData,
   type HealthSummaryVitals,
 } from "../../models/healthSummaryData.js";
 import { recommendationLocalization } from "../recommendation/recommendationService+localization.js";
+import { type HealthSummaryService } from "./healthSummaryService.js";
 
 /* eslint-disable @typescript-eslint/require-await */
 
@@ -44,7 +45,7 @@ export class MockHealthSummaryService implements HealthSummaryService {
         durationInMinutes: 60,
       }),
       recommendations: [
-        {
+        new UserMedicationRecommendation({
           currentMedication: [],
           displayInformation: {
             title: LocalizedText.raw("Losartan (Cozaar)"),
@@ -61,8 +62,8 @@ export class MockHealthSummaryService implements HealthSummaryService {
               unit: "mg",
             },
           },
-        },
-        {
+        }),
+        new UserMedicationRecommendation({
           currentMedication: [],
           displayInformation: {
             title: LocalizedText.raw("Dapagliflozin (Farxiga)"),
@@ -78,8 +79,8 @@ export class MockHealthSummaryService implements HealthSummaryService {
               unit: "mg",
             },
           },
-        },
-        {
+        }),
+        new UserMedicationRecommendation({
           currentMedication: [],
           displayInformation: {
             title: LocalizedText.raw("Carvedilol (Coreg)"),
@@ -95,7 +96,7 @@ export class MockHealthSummaryService implements HealthSummaryService {
               unit: "mg",
             },
           },
-        },
+        }),
       ],
       vitals: await this.getVitals(date),
       symptomScores: [

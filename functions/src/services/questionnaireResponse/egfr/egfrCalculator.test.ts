@@ -8,8 +8,8 @@
 
 import { QuantityUnit, UserSex } from "@schmiedmayerlab/engagehf-models";
 import { z } from "zod";
-import { EgfrCalculator } from "./egfrCalculator.js";
 import { readCsv } from "../../../tests/helpers/csv.js";
+import { EgfrCalculator } from "./egfrCalculator.js";
 
 describe("EgfrCalculator", () => {
   const egfrCalculator = new EgfrCalculator();

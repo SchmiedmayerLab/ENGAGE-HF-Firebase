@@ -16,12 +16,12 @@ import {
   MedicationReference,
   UserMedicationRecommendationType,
 } from "@schmiedmayerlab/engagehf-models";
-import { type RecommendationService } from "./recommendationService.js";
 import { readCsv } from "../../tests/helpers/csv.js";
 import { mockRecommendationVitals } from "../../tests/mocks/recommendationVitals.js";
 import { setupMockFirebase } from "../../tests/setup.js";
 import { getServiceFactory } from "../factory/getServiceFactory.js";
 import { type MedicationService } from "../medication/medicationService.js";
+import { type RecommendationService } from "./recommendationService.js";
 
 describe("RecommendationService", () => {
   let medicationService: MedicationService;
@@ -101,8 +101,10 @@ describe("RecommendationService", () => {
         const actualRecommendations = result.map(
           (x): ExpectedRecommendation => ({
             type: x.displayInformation.type,
-            recommendedMedication: x.recommendedMedication?.reference as
-              MedicationReference | undefined,
+            recommendedMedication: Object.values(MedicationReference).find(
+              (value) =>
+                (value as string) === x.recommendedMedication?.reference,
+            ),
           }),
         );
 

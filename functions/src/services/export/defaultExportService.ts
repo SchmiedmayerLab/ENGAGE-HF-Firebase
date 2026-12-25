@@ -13,9 +13,8 @@ import {
   LoincCode,
   UserObservationCollection,
 } from "@schmiedmayerlab/engagehf-models";
-import archiver, { type Archiver } from "archiver";
+import { type Archiver, ZipArchive } from "archiver";
 import { https } from "firebase-functions/v2";
-import { type ExportService } from "./exportService.js";
 import {
   type DatabaseService,
   type Document,
@@ -25,6 +24,7 @@ import {
   QuestionnaireLinkId,
 } from "../seeding/staticData/questionnaireFactory/questionnaireLinkIds.js";
 import { type UserService } from "../user/userService.js";
+import { type ExportService } from "./exportService.js";
 
 interface CsvData {
   readonly headers: readonly string[];
@@ -608,7 +608,7 @@ export class DefaultExportService implements ExportService {
     generate: (archiver: Archiver) => Promise<void>,
   ): Promise<Buffer> {
     return new Promise<Buffer>((resolve, reject) => {
-      const archive = archiver("zip", { zlib: { level: 9 } });
+      const archive = new ZipArchive({ zlib: { level: 9 } });
       const chunks: Buffer[] = [];
 
       archive.on("data", (chunk) => {

@@ -25,12 +25,12 @@ import { z } from "zod";
 import { medicationClassReference } from "../../models/medicationRequestContext.js";
 import { type Document } from "../database/databaseService.js";
 import { type PatientService } from "../patient/patientService.js";
-import { type EgfrCalculator } from "./egfr/egfrCalculator.js";
 import {
   medicationClassesForGroup,
   MedicationGroup,
   QuestionnaireLinkId,
 } from "../seeding/staticData/questionnaireFactory/questionnaireLinkIds.js";
+import { type EgfrCalculator } from "./egfr/egfrCalculator.js";
 
 export interface QuestionnaireResponseMedicationRequests {
   reference: string;

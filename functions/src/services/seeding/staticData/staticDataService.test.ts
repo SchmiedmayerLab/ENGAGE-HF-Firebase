@@ -9,10 +9,10 @@
 import { CachingStrategy } from "@schmiedmayerlab/engagehf-models";
 import admin from "firebase-admin";
 import { type Firestore } from "firebase-admin/firestore";
-import { type StaticDataService } from "./staticDataService.js";
 import { cleanupMocks, setupMockFirebase } from "../../../tests/setup.js";
 import { TestFlags } from "../../../tests/testFlags.js";
 import { getServiceFactory } from "../../factory/getServiceFactory.js";
+import { type StaticDataService } from "./staticDataService.js";
 
 describe("StaticDataService", () => {
   let firestore: Firestore;
