@@ -65,6 +65,16 @@ export function generateSpeedometerSvg(
   return generator.finish();
 }
 
+/**
+ * Formats a style attribute without the CSS serialization of jsdom, which puts the
+ * reference in `url(#gradient)` in quotes. The SVG renderer ignores a quoted reference.
+ */
+function styleAttribute(properties: Record<string, string>): string {
+  return Object.entries(properties)
+    .map(([name, value]) => `${name}: ${value};`)
+    .join(" ");
+}
+
 class SpeedometerSvgGenerator {
   primaryColor = "rgb(0,121,251)";
   secondaryColor = "rgb(145,145,145)";
@@ -151,7 +161,7 @@ class SpeedometerSvgGenerator {
         "transform",
         `translate(${this.margins.left + this.innerSize.width / 2}, ${this.margins.top + this.innerSize.height})`,
       )
-      .style("fill", `url(#${gradientId})`)
+      .attr("style", styleAttribute({ fill: `url(#${gradientId})` }))
       .attr(
         "d",
         d3.arc()({
@@ -200,10 +210,15 @@ class SpeedometerSvgGenerator {
         "y",
         this.margins.top + this.innerSize.height - this.trendFontSize - 24,
       )
-      .style("text-anchor", "middle")
-      .style("font-size", "36pt")
-      .style("font-weight", "bold")
-      .style("fill", this.primaryColor)
+      .attr(
+        "style",
+        styleAttribute({
+          "text-anchor": "middle",
+          "font-size": "36pt",
+          "font-weight": "bold",
+          fill: this.primaryColor,
+        }),
+      )
       .text(score.toFixed(0));
 
     scoreText.append("tspan").style("font-size", "18pt").text("  %");
@@ -218,7 +233,12 @@ class SpeedometerSvgGenerator {
       .style("font-size", `${this.trendFontSize}pt`);
     trendText
       .append("tspan")
-      .style("fill", trend >= 0 ? this.positiveColor : this.negativeColor)
+      .attr(
+        "style",
+        styleAttribute({
+          fill: trend >= 0 ? this.positiveColor : this.negativeColor,
+        }),
+      )
       .text((trend >= 0 ? "+" : "-") + Math.abs(trend).toFixed(0) + "%");
     trendText
       .append("tspan")
@@ -230,10 +250,15 @@ class SpeedometerSvgGenerator {
       .append("text")
       .attr("x", this.margins.left + this.arcWidth + 4)
       .attr("y", this.margins.top + this.innerSize.height - 4)
-      .style("text-anchor", "start")
-      .style("font-size", "8pt")
-      .style("font-weight", "bold")
-      .style("fill", this.secondaryColor)
+      .attr(
+        "style",
+        styleAttribute({
+          "text-anchor": "start",
+          "font-size": "8pt",
+          "font-weight": "bold",
+          fill: this.secondaryColor,
+        }),
+      )
       .text("0%");
   }
 

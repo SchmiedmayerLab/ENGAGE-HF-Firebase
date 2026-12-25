@@ -12,7 +12,8 @@ import {
   type UserSex,
   type UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import admin from "firebase-admin";
+import { initializeApp } from "firebase-admin/app";
+import { type CreateRequest } from "firebase-admin/auth";
 import {
   type DocumentData,
   type DocumentReference,
@@ -25,6 +26,7 @@ import { type CallableFunction } from "firebase-functions/v2/https";
 import firebaseFunctionsTest from "firebase-functions-test";
 import { type DeepPartial } from "firebase-functions-test/lib/cloudevent/types.js";
 import { CollectionsService } from "../../services/database/collections.js";
+import { firebase } from "../../services/factory/firebase.js";
 import { getServiceFactory } from "../../services/factory/getServiceFactory.js";
 import { type ServiceFactory } from "../../services/factory/serviceFactory.js";
 import { TestFlags } from "../testFlags.js";
@@ -56,7 +58,7 @@ export class EmulatorTestEnvironment {
 
   private static lazyInstance = new Lazy<EmulatorTestEnvironment>(() => {
     process.env.FIRESTORE_EMULATOR_HOST = "localhost:8080";
-    admin.initializeApp();
+    initializeApp();
     return new EmulatorTestEnvironment();
   });
 
@@ -66,10 +68,10 @@ export class EmulatorTestEnvironment {
 
   // Stored Properties
 
-  readonly auth = admin.auth();
-  readonly firestore = admin.firestore();
-  readonly messaging = admin.messaging();
-  readonly storage = admin.storage();
+  readonly auth = firebase.auth();
+  readonly firestore = firebase.firestore();
+  readonly messaging = firebase.messaging();
+  readonly storage = firebase.storage();
 
   readonly collections = new CollectionsService(this.firestore);
   readonly factory: ServiceFactory;
@@ -197,7 +199,7 @@ export class EmulatorTestEnvironment {
       receivesRecommendationUpdates?: boolean;
       receivesVitalsReminders?: boolean;
       receivesWeightAlerts?: boolean;
-    } & admin.auth.CreateRequest,
+    } & CreateRequest,
   ) {
     const authUser = await this.auth.createUser(options);
     await this.collections.users.doc(authUser.uid).set(

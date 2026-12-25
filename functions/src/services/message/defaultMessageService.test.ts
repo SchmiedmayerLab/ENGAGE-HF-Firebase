@@ -8,23 +8,30 @@
 
 import {
   LocalizedText,
+  User,
+  UserDevice,
+  UserDevicePlatform,
   UserMessage,
   UserMessageType,
+  UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import admin from "firebase-admin";
-import { https } from "firebase-functions";
+import { type BatchResponse } from "firebase-admin/messaging";
+import { https, logger } from "firebase-functions";
+import { stub } from "sinon";
 import { cleanupMocks, setupMockFirebase } from "../../tests/setup.js";
 import { CollectionsService } from "../database/collections.js";
+import { firebase } from "../factory/firebase.js";
 import { getServiceFactory } from "../factory/getServiceFactory.js";
 import { type MessageService } from "./messageService.js";
 
 describe("DefaultMessageService", () => {
+  let mockFirebase: ReturnType<typeof setupMockFirebase>;
   let collectionsService: CollectionsService;
   let messageService: MessageService;
 
   beforeEach(() => {
-    setupMockFirebase();
-    collectionsService = new CollectionsService(admin.firestore());
+    mockFirebase = setupMockFirebase();
+    collectionsService = new CollectionsService(firebase.firestore());
     messageService = getServiceFactory().message();
   });
 
@@ -74,6 +81,67 @@ describe("DefaultMessageService", () => {
           ),
         );
       }
+    });
+  });
+
+  describe("addMessage", () => {
+    it("should log only the code and message of a failed notification and remove the device", async () => {
+      const devices = collectionsService.userDevices("mockUser");
+      await devices.doc("0").set(
+        new UserDevice({
+          notificationToken: "abc123",
+          platform: UserDevicePlatform.iOS,
+        }),
+      );
+      const error = Object.assign(new Error("The token is not registered."), {
+        code: "messaging/registration-token-not-registered",
+        httpResponse: { headers: "response-details" },
+      });
+      const response = {
+        responses: [{ success: false, error }],
+        successCount: 0,
+        failureCount: 1,
+      } as unknown as BatchResponse;
+      stub(mockFirebase.messaging, "sendEach").resolves(response as never);
+      const logError = stub(logger, "error");
+
+      await messageService.addMessage(
+        "mockUser",
+        new UserMessage({
+          creationDate: new Date("2024-01-01"),
+          type: UserMessageType.welcome,
+          title: LocalizedText.raw("Welcome"),
+          description: LocalizedText.raw("Welcome to ENGAGE-HF!"),
+          isDismissible: true,
+        }),
+        {
+          notify: true,
+          user: new User({
+            type: UserType.patient,
+            disabled: false,
+            selfManaged: false,
+            receivesAppointmentReminders: false,
+            receivesInactivityReminders: false,
+            receivesMedicationUpdates: false,
+            receivesQuestionnaireReminders: false,
+            receivesRecommendationUpdates: false,
+            receivesVitalsReminders: false,
+            receivesWeightAlerts: false,
+            dateOfEnrollment: new Date("2024-01-01"),
+            lastActiveDate: new Date("2024-01-01"),
+            invitationCode: "TESTCODE",
+            phoneNumbers: [],
+          }),
+        },
+      );
+
+      expect(logError.callCount).toBe(1);
+      const logged = String(logError.firstCall.args[0]);
+      expect(logged).toContain(
+        "messaging/registration-token-not-registered The token is not registered.",
+      );
+      expect(logged).not.toContain("response-details");
+      expect((await devices.doc("0").get()).exists).toBe(false);
     });
   });
 });

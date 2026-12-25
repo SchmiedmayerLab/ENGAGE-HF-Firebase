@@ -7,10 +7,10 @@
 //
 
 import { CachingStrategy } from "@schmiedmayerlab/engagehf-models";
-import admin from "firebase-admin";
 import { type Firestore } from "firebase-admin/firestore";
 import { cleanupMocks, setupMockFirebase } from "../../../tests/setup.js";
 import { TestFlags } from "../../../tests/testFlags.js";
+import { firebase } from "../../factory/firebase.js";
 import { getServiceFactory } from "../../factory/getServiceFactory.js";
 import { type StaticDataService } from "./staticDataService.js";
 
@@ -20,7 +20,7 @@ describe("StaticDataService", () => {
 
   beforeAll(() => {
     setupMockFirebase();
-    firestore = admin.firestore();
+    firestore = firebase.firestore();
     staticDataService = getServiceFactory().staticData();
   });
 

@@ -7,7 +7,6 @@
 //
 
 import { Lazy } from "@schmiedmayerlab/engagehf-models";
-import admin from "firebase-admin";
 import { type AuthData } from "firebase-functions/v2/tasks";
 import { Env } from "../../env.js";
 import { Flags } from "../../flags.js";
@@ -42,6 +41,7 @@ import { StaticDataService } from "../seeding/staticData/staticDataService.js";
 import { TriggerService } from "../trigger/triggerService.js";
 import { DatabaseUserService } from "../user/databaseUserService.js";
 import { type UserService } from "../user/userService.js";
+import { firebase } from "./firebase.js";
 import { type ServiceFactoryOptions } from "./getServiceFactory.js";
 import { type ServiceFactory } from "./serviceFactory.js";
 
@@ -52,10 +52,10 @@ export class DefaultServiceFactory implements ServiceFactory {
 
   // Properties - Firebase
 
-  private readonly auth = new Lazy(() => admin.auth());
-  private readonly firestore = new Lazy(() => admin.firestore());
-  private readonly messaging = new Lazy(() => admin.messaging());
-  private readonly storage = new Lazy(() => admin.storage());
+  private readonly auth = new Lazy(() => firebase.auth());
+  private readonly firestore = new Lazy(() => firebase.firestore());
+  private readonly messaging = new Lazy(() => firebase.messaging());
+  private readonly storage = new Lazy(() => firebase.storage());
 
   // Properties - Database Layer
 

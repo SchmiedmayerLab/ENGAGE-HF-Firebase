@@ -8,21 +8,21 @@
 
 version: 2
 multi-ecosystem-groups:
-  weekly-dependencies:
+  monthly-dependencies:
     schedule:
-      interval: "weekly"
+      interval: "monthly"
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     patterns: ["*"]
-    multi-ecosystem-group: "weekly-dependencies"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
       exclude: ["SchmiedmayerLab/*"]
   - package-ecosystem: "npm"
     directory: "/"
     patterns: ["*"]
-    multi-ecosystem-group: "weekly-dependencies"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
     ignore:
@@ -35,7 +35,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/functions"
     patterns: ["*"]
-    multi-ecosystem-group: "weekly-dependencies"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
     ignore:
@@ -48,7 +48,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/functions/models"
     patterns: ["*"]
-    multi-ecosystem-group: "weekly-dependencies"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
     ignore:
@@ -61,12 +61,16 @@ updates:
   - package-ecosystem: "docker"
     directory: "/"
     patterns: ["*"]
-    multi-ecosystem-group: "weekly-dependencies"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
+    ignore:
+      # The image follows the Node.js 24 runtime in functions/package.json.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker-compose"
     directory: "/"
     patterns: ["*"]
-    multi-ecosystem-group: "weekly-dependencies"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
