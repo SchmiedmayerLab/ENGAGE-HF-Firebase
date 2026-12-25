@@ -7,10 +7,10 @@
 //
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
-import admin from "firebase-admin";
 import { type MockFirestore } from "../../tests/mocks/firestore.js";
 import { cleanupMocks, setupMockFirebase } from "../../tests/setup.js";
 import { CollectionsService } from "../database/collections.js";
+import { firebase } from "../factory/firebase.js";
 import { getServiceFactory } from "../factory/getServiceFactory.js";
 import { type UserService } from "./userService.js";
 
@@ -21,7 +21,7 @@ describe("DatabaseUserService", () => {
 
   beforeEach(() => {
     mockFirestore = setupMockFirebase().firestore;
-    collectionsService = new CollectionsService(admin.firestore());
+    collectionsService = new CollectionsService(firebase.firestore());
     userService = getServiceFactory().user();
   });
 
@@ -56,7 +56,7 @@ describe("DatabaseUserService", () => {
         isSingleSignOn: false,
       });
 
-      const auth = await admin.auth().getUser(userId);
+      const auth = await firebase.auth().getUser(userId);
       expect(auth.displayName).toBe(displayName);
 
       const userSnapshot = await collectionsService.users.doc(userId).get();
@@ -101,7 +101,7 @@ describe("DatabaseUserService", () => {
         isSingleSignOn: false,
       });
 
-      const auth = await admin.auth().getUser(userId);
+      const auth = await firebase.auth().getUser(userId);
       expect(auth.displayName).toBe(displayName);
 
       const userSnapshot = await collectionsService.users.doc(userId).get();
@@ -149,7 +149,7 @@ describe("DatabaseUserService", () => {
         isSingleSignOn: false,
       });
 
-      const auth = await admin.auth().getUser(userId);
+      const auth = await firebase.auth().getUser(userId);
       expect(auth.displayName).toBe(displayName);
 
       const userSnapshot = await collectionsService.users.doc(userId).get();

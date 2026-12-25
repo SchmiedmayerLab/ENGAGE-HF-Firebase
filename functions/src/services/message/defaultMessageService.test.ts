@@ -11,10 +11,10 @@ import {
   UserMessage,
   UserMessageType,
 } from "@schmiedmayerlab/engagehf-models";
-import admin from "firebase-admin";
 import { https } from "firebase-functions";
 import { cleanupMocks, setupMockFirebase } from "../../tests/setup.js";
 import { CollectionsService } from "../database/collections.js";
+import { firebase } from "../factory/firebase.js";
 import { getServiceFactory } from "../factory/getServiceFactory.js";
 import { type MessageService } from "./messageService.js";
 
@@ -24,7 +24,7 @@ describe("DefaultMessageService", () => {
 
   beforeEach(() => {
     setupMockFirebase();
-    collectionsService = new CollectionsService(admin.firestore());
+    collectionsService = new CollectionsService(firebase.firestore());
     messageService = getServiceFactory().message();
   });
 

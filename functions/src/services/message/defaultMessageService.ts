@@ -21,7 +21,7 @@ import {
   FieldValue,
   type QueryDocumentSnapshot,
 } from "firebase-admin/firestore";
-import { type Messaging, type TokenMessage } from "firebase-admin/messaging";
+import { type Messaging, type Message } from "firebase-admin/messaging";
 import { https, logger } from "firebase-functions";
 import {
   type Document,
@@ -631,7 +631,7 @@ export class DefaultMessageService implements MessageService {
 
     if (devices.length === 0) return;
 
-    const notifications: TokenMessage[] = devices.map((device) =>
+    const notifications: Message[] = devices.map((device) =>
       this.tokenMessage(message, {
         device: device.content,
         languages: compact([device.content.language, options.language]),
@@ -678,7 +678,7 @@ export class DefaultMessageService implements MessageService {
       device: UserDevice;
       languages: string[];
     },
-  ): TokenMessage {
+  ): Message {
     const data: Record<string, string> = {};
     if (message.content.action !== undefined)
       data.action = message.content.action;

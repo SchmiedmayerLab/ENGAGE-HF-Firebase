@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import admin from "firebase-admin";
+import { initializeApp } from "firebase-admin/app";
 
-admin.initializeApp();
+initializeApp();
 
 export {
   beforeUserCreatedFunction as beforeUserCreated,
