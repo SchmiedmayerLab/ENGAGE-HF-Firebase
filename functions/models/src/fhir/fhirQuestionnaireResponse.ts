@@ -11,6 +11,7 @@ import { dateConverter, dateTimeConverter } from "../helpers/dateConverter.js";
 import { Lazy } from "../helpers/lazy.js";
 import { optionalish } from "../helpers/optionalish.js";
 import { SchemaConverter } from "../helpers/schemaConverter.js";
+import { storedInteger, storedNumber } from "../helpers/storedNumber.js";
 import { fhirCodingConverter } from "./baseTypes/fhirCoding.js";
 import {
   FHIRResource,
@@ -31,8 +32,8 @@ const fhirQuestionnaireResponseItemBaseConverter = new SchemaConverter({
           valueDateTime: optionalish(dateTimeConverter.schema),
           valueString: optionalish(z.string()),
           valueBoolean: optionalish(z.boolean()),
-          valueInteger: optionalish(z.number().int()),
-          valueDecimal: optionalish(z.number()),
+          valueInteger: optionalish(storedInteger),
+          valueDecimal: optionalish(storedNumber),
           valueQuantity: optionalish(
             z.lazy(() => fhirQuantityConverter.value.schema),
           ),
@@ -78,7 +79,6 @@ export interface FHIRQuestionnaireResponseItemValue extends z.input<
 export const fhirQuestionnaireResponseItemConverter = (() => {
   const fhirQuestionnaireResponseItemSchema: z.ZodType<
     FHIRQuestionnaireResponseItem,
-    z.ZodTypeDef,
     FHIRQuestionnaireResponseItemValue
   > = fhirQuestionnaireResponseItemBaseConverter.value.schema.extend({
     item: optionalish(

@@ -91,7 +91,7 @@ export class SeedingService {
     );
   }
 
-  protected readJSONArray<Schema extends z.ZodTypeAny>(
+  protected readJSONArray<Schema extends z.ZodType>(
     filename: string,
     schema: Schema,
   ): Array<z.output<Schema>> {
@@ -100,12 +100,12 @@ export class SeedingService {
       .parse(JSON.parse(fs.readFileSync(this.path + filename, "utf8")));
   }
 
-  protected readJSONRecord<Schema extends z.ZodTypeAny>(
+  protected readJSONRecord<Schema extends z.ZodType>(
     filename: string,
     schema: Schema,
   ): Record<string, z.output<Schema>> {
     return z
-      .record(schema)
+      .record(z.string(), schema)
       .parse(JSON.parse(fs.readFileSync(this.path + filename, "utf8")));
   }
 

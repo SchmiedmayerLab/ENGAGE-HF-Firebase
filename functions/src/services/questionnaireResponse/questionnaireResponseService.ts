@@ -87,7 +87,7 @@ export abstract class QuestionnaireResponseService {
 
       const sexCode = response.leafResponseItem(linkIds.sex)?.answer?.at(0)
         ?.valueCoding?.code;
-      const sex = z.nativeEnum(UserSex).parse(sexCode);
+      const sex = z.enum(UserSex).parse(sexCode);
       return {
         dateOfBirth,
         sex,

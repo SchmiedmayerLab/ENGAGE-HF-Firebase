@@ -43,7 +43,7 @@ export const medicationSpecificationSchema = z.object({
   targetDailyDose: optionalish(medicationDailyDoseSpecificationSchema),
   ingredients: optionalish(z.string().array()),
   drugs: optionalish(z.string().array()),
-  fallbackTerms: optionalish(z.record(rxTermInfo)),
+  fallbackTerms: optionalish(z.record(z.string(), rxTermInfo)),
 });
 
 export type MedicationSpecification = z.output<

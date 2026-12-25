@@ -16,7 +16,7 @@ import { logger } from "firebase-functions";
 import { type z } from "zod";
 
 export class DatabaseConverter<
-  Schema extends z.ZodTypeAny,
+  Schema extends z.ZodType,
   Encoded,
 > implements FirestoreDataConverter<z.output<Schema>> {
   // Properties
@@ -34,10 +34,10 @@ export class DatabaseConverter<
   fromFirestore(snapshot: DocumentSnapshot): z.output<Schema> {
     const data = snapshot.data();
     try {
-      return this.converter.schema.parse(data) as z.output<Schema>;
+      return this.converter.schema.parse(data);
     } catch (error) {
       logger.error(
-        `DatabaseDecoder(${this.converter.schema._output}): Failed to decode object ${JSON.stringify(data)} due to ${String(error)}.`,
+        `DatabaseDecoder: Failed to decode object ${JSON.stringify(data)} due to ${String(error)}.`,
       );
       throw error;
     }
@@ -48,7 +48,7 @@ export class DatabaseConverter<
       return this.converter.encode(modelObject) as DocumentData;
     } catch (error) {
       logger.error(
-        `DatabaseDecoder(${typeof modelObject}): Failed to encode object ${modelObject} due to ${String(error)}.`,
+        `DatabaseDecoder(${typeof modelObject}): Failed to encode object ${String(modelObject)} due to ${String(error)}.`,
       );
       throw error;
     }

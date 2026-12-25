@@ -22,8 +22,10 @@ export const exportHealthSummaryInputSchema = z.object({
           .map((u) => `'${u.code}'`)
           .join(", ");
         context.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: `Invalid weight unit. Must be one of the following: ${availableUnitsString}.`,
+          // Keeps this message instead of a generic union issue.
+          continue: true,
         });
         return z.NEVER;
       }

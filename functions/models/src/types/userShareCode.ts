@@ -9,11 +9,12 @@
 import { z } from "zod";
 import { dateTimeConverter } from "../helpers/dateConverter.js";
 import { SchemaConverter } from "../helpers/schemaConverter.js";
+import { storedNumber } from "../helpers/storedNumber.js";
 
 export const userShareCodeConverter = new SchemaConverter({
   schema: z.object({
     code: z.string(),
-    tries: z.number(),
+    tries: storedNumber,
     expiresAt: dateTimeConverter.schema,
   }),
   encode: (object) => ({

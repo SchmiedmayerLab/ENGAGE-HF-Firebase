@@ -53,7 +53,7 @@ export class RxNormApi {
 
   // Helpers
 
-  private async get<Schema extends z.ZodTypeAny>(
+  private async get<Schema extends z.ZodType>(
     path: string,
     schema: Schema,
   ): Promise<z.output<Schema>> {
@@ -84,11 +84,7 @@ export class RxNormApi {
             if (statusCode >= 200 && statusCode <= 299) {
               try {
                 logger.debug(body.toString("utf8"));
-                resolve(
-                  schema.parse(
-                    JSON.parse(body.toString("utf8")),
-                  ) as z.output<Schema>,
-                );
+                resolve(schema.parse(JSON.parse(body.toString("utf8"))));
               } catch (error) {
                 reject(error);
               }

@@ -9,26 +9,23 @@
 import { z } from "zod";
 import { SchemaConverter } from "./schemaConverter.js";
 
+// `continue` keeps the issue as it is when the schema is part of a union,
+// such as in `optionalish`. Otherwise, zod reports a generic union issue.
+const dateSchema = z.string().transform((string, context) => {
+  const date = new Date(string);
+  if (isNaN(date.getTime())) {
+    context.addIssue({
+      code: "custom",
+      message: "Invalid date",
+      continue: true,
+    });
+    return z.NEVER;
+  }
+  return date;
+});
+
 export const dateConverter = new SchemaConverter({
-  schema: z.string().transform((string, context) => {
-    try {
-      const date = new Date(string);
-      if (isNaN(date.getTime())) {
-        context.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Invalid date",
-        });
-        return z.NEVER;
-      }
-      return date;
-    } catch (error) {
-      context.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: String(error),
-      });
-      return z.NEVER;
-    }
-  }),
+  schema: dateSchema,
   encode: (object) => {
     const offset = object.getTimezoneOffset();
     const utcDate = new Date(object.getTime() - offset * 60 * 1000);
@@ -37,24 +34,6 @@ export const dateConverter = new SchemaConverter({
 });
 
 export const dateTimeConverter = new SchemaConverter({
-  schema: z.string().transform((string, context) => {
-    try {
-      const date = new Date(string);
-      if (isNaN(date.getTime())) {
-        context.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Invalid date",
-        });
-        return z.NEVER;
-      }
-      return date;
-    } catch (error) {
-      context.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: String(error),
-      });
-      return z.NEVER;
-    }
-  }),
+  schema: dateSchema,
   encode: (object) => object.toISOString(),
 });

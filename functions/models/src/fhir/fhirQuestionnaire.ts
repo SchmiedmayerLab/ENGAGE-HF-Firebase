@@ -69,7 +69,7 @@ export const fhirQuestionnaireConverter = new Lazy(
     new SchemaConverter({
       schema: fhirResourceConverter.value.schema
         .extend({
-          status: z.nativeEnum(FHIRQuestionnairePublicationStatus),
+          status: z.enum(FHIRQuestionnairePublicationStatus),
           title: optionalish(z.string()),
           language: optionalish(z.string()),
           subjectType: optionalish(z.string().array()),

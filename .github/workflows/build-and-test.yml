@@ -65,13 +65,17 @@ jobs:
         run: npm install -g firebase-tools
       - name: Build
         run: npm run build
+      - name: Test Models
+        run: npm --prefix functions/models test
       - name: Test
         id: test
         run: npm run test:ci
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
-          files: functions/coverage/lcov.info
+          # The search would add the coverage of the models package tests.
+          files: functions/coverage/lcov.info,functions/coverage/coverage-final.json,functions/coverage/clover.xml
+          disable_search: true
           fail_ci_if_error: false
           token: ${{ secrets.CODECOV_TOKEN }}
     permissions:

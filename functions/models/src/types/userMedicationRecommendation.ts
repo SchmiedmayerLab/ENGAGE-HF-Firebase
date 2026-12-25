@@ -14,6 +14,7 @@ import {
 import { Lazy } from "../helpers/lazy.js";
 import { optionalish } from "../helpers/optionalish.js";
 import { SchemaConverter } from "../helpers/schemaConverter.js";
+import { storedNumber } from "../helpers/storedNumber.js";
 import { localizedTextConverter } from "./localizedText.js";
 
 export enum UserMedicationRecommendationType {
@@ -30,8 +31,8 @@ export const userMedicationRecommendationDoseScheduleConverter = new Lazy(
   () =>
     new SchemaConverter({
       schema: z.object({
-        frequency: z.number(),
-        quantity: z.number().array(),
+        frequency: storedNumber,
+        quantity: storedNumber.array(),
       }),
       encode: (object) => ({
         frequency: object.frequency,
@@ -90,7 +91,7 @@ export const userMedicationRecommendationDisplayInformationConverter = new Lazy(
         title: localizedTextConverter.schema,
         subtitle: localizedTextConverter.schema,
         description: localizedTextConverter.schema,
-        type: z.nativeEnum(UserMedicationRecommendationType),
+        type: z.enum(UserMedicationRecommendationType),
         videoPath: optionalish(z.string()),
         dosageInformation: z.lazy(
           () =>

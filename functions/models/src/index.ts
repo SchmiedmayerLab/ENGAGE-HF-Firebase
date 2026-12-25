@@ -51,6 +51,7 @@ export * from "./helpers/dateConverter.js";
 export * from "./helpers/lazy.js";
 export * from "./helpers/optionalish.js";
 export * from "./helpers/schemaConverter.js";
+export * from "./helpers/storedNumber.js";
 export * from "./types/invitation.js";
 export * from "./types/localizedText.js";
 export * from "./types/medicationClass.js";

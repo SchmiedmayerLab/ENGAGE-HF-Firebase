@@ -10,14 +10,15 @@ import { z } from "zod";
 import { Lazy } from "../../helpers/lazy.js";
 import { optionalish } from "../../helpers/optionalish.js";
 import { SchemaConverter } from "../../helpers/schemaConverter.js";
+import { storedNumber } from "../../helpers/storedNumber.js";
 import { fhirCodeableConceptConverter } from "./fhirCodeableConcept.js";
 
 export const fhirTimingRepeatConverter = new Lazy(
   () =>
     new SchemaConverter({
       schema: z.object({
-        frequency: optionalish(z.number()),
-        period: optionalish(z.number()),
+        frequency: optionalish(storedNumber),
+        period: optionalish(storedNumber),
         periodUnit: optionalish(z.string()),
         timeOfDay: optionalish(z.string().array()),
       }),

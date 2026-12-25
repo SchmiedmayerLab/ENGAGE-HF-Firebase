@@ -10,6 +10,7 @@ import { z } from "zod";
 import { Lazy } from "../../helpers/lazy.js";
 import { optionalish } from "../../helpers/optionalish.js";
 import { SchemaConverter } from "../../helpers/schemaConverter.js";
+import { storedNumber } from "../../helpers/storedNumber.js";
 
 export const fhirQuantityConverter = new Lazy(
   () =>
@@ -18,7 +19,7 @@ export const fhirQuantityConverter = new Lazy(
         code: optionalish(z.string()),
         system: optionalish(z.string()),
         unit: optionalish(z.string()),
-        value: optionalish(z.number()),
+        value: optionalish(storedNumber),
       }),
       encode: (object) => ({
         code: object.code ?? null,

@@ -238,7 +238,7 @@ export class StaticDataService extends SeedingService {
         ),
         drugs: this.readJSONRecord(
           drugsFile,
-          z.record(fhirMedicationConverter.value.schema),
+          z.record(z.string(), fhirMedicationConverter.value.schema),
         ),
       }),
       async () => {

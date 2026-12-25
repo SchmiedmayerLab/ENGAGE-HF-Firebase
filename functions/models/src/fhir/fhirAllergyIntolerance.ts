@@ -40,10 +40,8 @@ export const fhirAllergyIntoleranceConverter = new Lazy(
     new SchemaConverter({
       schema: fhirResourceConverter.value.schema
         .extend({
-          type: z.nativeEnum(FHIRAllergyIntoleranceType),
-          criticality: optionalish(
-            z.nativeEnum(FHIRAllergyIntoleranceCriticality),
-          ),
+          type: z.enum(FHIRAllergyIntoleranceType),
+          criticality: optionalish(z.enum(FHIRAllergyIntoleranceCriticality)),
           code: optionalish(
             z.lazy(() => fhirCodeableConceptConverter.value.schema),
           ),

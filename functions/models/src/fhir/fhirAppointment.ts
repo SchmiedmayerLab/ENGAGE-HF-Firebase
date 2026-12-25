@@ -65,7 +65,7 @@ export const fhirAppointmentConverter = new Lazy(
     new SchemaConverter({
       schema: fhirResourceConverter.value.schema
         .extend({
-          status: z.nativeEnum(FHIRAppointmentStatus),
+          status: z.enum(FHIRAppointmentStatus),
           created: dateTimeConverter.schema,
           start: dateTimeConverter.schema,
           end: dateTimeConverter.schema,
