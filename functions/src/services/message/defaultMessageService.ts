@@ -648,7 +648,7 @@ export class DefaultMessageService implements MessageService {
       batchResponse.responses.map(async (individualResponse, index) => {
         if (!individualResponse.success) {
           logger.error(
-            `DatabaseMessageService.sendNotification(user: ${userId}): Tried sending message to ${devices[index].content.notificationToken} but failed: ${JSON.stringify(individualResponse.error)}`,
+            `DatabaseMessageService.sendNotification(user: ${userId}): Tried sending message to ${devices[index].content.notificationToken} but failed: ${individualResponse.error?.code} ${individualResponse.error?.message}`,
           );
         }
         if (

@@ -65,7 +65,7 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      # Node.js 24 is the newest generally available Cloud Functions runtime; Node.js 26 is in preview.
+      # The image follows the Node.js 24 runtime in functions/package.json.
       - dependency-name: "node"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker-compose"
