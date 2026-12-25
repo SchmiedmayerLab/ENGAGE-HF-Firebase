@@ -37,7 +37,7 @@ concurrency:
 jobs:
   deployment:
     name: Production Deployment
-    if: ${{ !inputs.dryRun }}
+    if: ${{ !inputs.dryRun && !github.event.release.prerelease }}
     uses: ./.github/workflows/deployment.yml
     permissions:
       contents: read
