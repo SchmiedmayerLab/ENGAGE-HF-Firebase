@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@schmiedmayerlab/grove-configurations": "^0.1.2",
-    "@types/node": "^24",
+    "@types/node": "^26",
     "eslint": "^10.17.0",
     "jest": "^30.5.2",
     "prettier": "^3.10.3",
