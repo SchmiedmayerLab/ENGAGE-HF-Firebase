@@ -68,9 +68,3 @@ updates:
       # The image follows the Node.js 24 runtime in functions/package.json.
       - dependency-name: "node"
         update-types: ["version-update:semver-major"]
-  - package-ecosystem: "docker-compose"
-    directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: "monthly-dependencies"
-    cooldown:
-      default-days: 7
