@@ -51,13 +51,14 @@ updates:
     multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
+    # This package has no lockfile, so Dependabot cannot tell which updates are major. The limits name the versions instead.
     ignore:
       # typescript-eslint does not support TypeScript 7 yet.
       - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
+        versions: [">=7"]
       # The types follow the Node.js 24 runtime.
       - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+        versions: [">=25"]
   - package-ecosystem: "docker"
     directory: "/"
     patterns: ["*"]
