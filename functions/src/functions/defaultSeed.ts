@@ -97,19 +97,20 @@ async function _seedPatientCollections(input: {
     promises.push(input.debugData.seedUserMessages(input.userId, input.date));
   if (input.components.includes(UserDebugDataComponent.consent))
     promises.push(input.debugData.seedUserConsent(input.userId));
-  if (
-    input.components.includes(UserDebugDataComponent.medicationRecommendations)
-  )
-    promises.push(
-      input.trigger.updateRecommendationsForUser(input.userId).then(),
-    );
   if (input.components.includes(UserDebugDataComponent.questionnaireResponses))
     promises.push(
       input.debugData.seedUserQuestionnaireResponses(input.userId, input.date),
     );
-  if (input.components.includes(UserDebugDataComponent.symptomScores))
-    promises.push(input.trigger.updateAllSymptomScores(input.userId));
   await Promise.all(promises);
+
+  // Symptom scores are computed from the questionnaire responses, and
+  // recommendations from the scores and the other collections.
+  if (input.components.includes(UserDebugDataComponent.symptomScores))
+    await input.trigger.updateAllSymptomScores(input.userId);
+  if (
+    input.components.includes(UserDebugDataComponent.medicationRecommendations)
+  )
+    await input.trigger.updateRecommendationsForUser(input.userId);
 }
 
 export async function _defaultSeed(

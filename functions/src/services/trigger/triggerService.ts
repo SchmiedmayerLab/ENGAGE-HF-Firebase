@@ -85,46 +85,13 @@ export class TriggerService {
     beforeData: FHIRQuestionnaireResponse | undefined,
     afterData: FHIRQuestionnaireResponse | undefined,
   ) {
-    logger.debug(
-      `questionnaireResponseWritten(${userId}, ${questionnaireResponseId}): beforeData: ${beforeData !== undefined ? "exists" : "undefined"}, afterData: ${afterData !== undefined ? "exists" : "undefined"}`,
+    await this.handleQuestionnaireResponse(
+      userId,
+      questionnaireResponseId,
+      beforeData,
+      afterData,
     );
-
-    try {
-      if (afterData !== undefined) {
-        const questionnaireResponseService =
-          this.factory.questionnaireResponse();
-        const handled = await questionnaireResponseService.handle(
-          userId,
-          {
-            id: questionnaireResponseId,
-            path: `users/${userId}/questionnaireResponses/${questionnaireResponseId}`,
-            lastUpdate: new Date(),
-            content: afterData,
-          },
-          { isNew: beforeData === undefined },
-        );
-
-        logger.debug(
-          `questionnaireResponseWritten(${userId}, ${questionnaireResponseId}): Handled questionnaire response: ${handled}`,
-        );
-      }
-    } catch (error) {
-      logger.error(
-        `questionnaireResponseWritten(${userId}, ${questionnaireResponseId}): Error handling questionnaire response: ${String(
-          error,
-        )}`,
-      );
-    }
-
-    logger.debug(
-      `questionnaireResponseWritten(${userId}, ${questionnaireResponseId}): Updating recommendations`,
-    );
-
-    const recommendations = await this.updateRecommendationsForUser(userId);
-    await this.addMedicationUptitrationMessageIfNeeded({
-      userId: userId,
-      recommendations: recommendations,
-    });
+    await this.updateRecommendationsAfterQuestionnaireResponse(userId);
   }
 
   async userEnrolled(user: Document<User>) {
@@ -481,13 +448,17 @@ export class TriggerService {
       logger.debug(
         `TriggerService.updateAllSymptomScores(${userId}): Creating symptom score for questionnaire response ${questionnaireResponse.path}`,
       );
-      await this.questionnaireResponseWritten(
+      await this.handleQuestionnaireResponse(
         userId,
         questionnaireResponse.id,
         questionnaireResponse.content,
         questionnaireResponse.content,
       );
     }
+
+    // Of all scores, only the latest one affects the recommendations.
+    if (questionnaireResponses.length > 0)
+      await this.updateRecommendationsAfterQuestionnaireResponse(userId);
   }
 
   async updateRecommendationsForAllPatients() {
@@ -604,6 +575,58 @@ export class TriggerService {
         ),
       potassium: await patientService.getMostRecentPotassiumObservation(userId),
     };
+  }
+
+  private async handleQuestionnaireResponse(
+    userId: string,
+    questionnaireResponseId: string,
+    beforeData: FHIRQuestionnaireResponse | undefined,
+    afterData: FHIRQuestionnaireResponse | undefined,
+  ) {
+    logger.debug(
+      `questionnaireResponseWritten(${userId}, ${questionnaireResponseId}): beforeData: ${beforeData !== undefined ? "exists" : "undefined"}, afterData: ${afterData !== undefined ? "exists" : "undefined"}`,
+    );
+
+    try {
+      if (afterData !== undefined) {
+        const questionnaireResponseService =
+          this.factory.questionnaireResponse();
+        const handled = await questionnaireResponseService.handle(
+          userId,
+          {
+            id: questionnaireResponseId,
+            path: `users/${userId}/questionnaireResponses/${questionnaireResponseId}`,
+            lastUpdate: new Date(),
+            content: afterData,
+          },
+          { isNew: beforeData === undefined },
+        );
+
+        logger.debug(
+          `questionnaireResponseWritten(${userId}, ${questionnaireResponseId}): Handled questionnaire response: ${handled}`,
+        );
+      }
+    } catch (error) {
+      logger.error(
+        `questionnaireResponseWritten(${userId}, ${questionnaireResponseId}): Error handling questionnaire response: ${String(
+          error,
+        )}`,
+      );
+    }
+  }
+
+  private async updateRecommendationsAfterQuestionnaireResponse(
+    userId: string,
+  ) {
+    logger.debug(
+      `updateRecommendationsAfterQuestionnaireResponse(${userId}): Updating recommendations`,
+    );
+
+    const recommendations = await this.updateRecommendationsForUser(userId);
+    await this.addMedicationUptitrationMessageIfNeeded({
+      userId: userId,
+      recommendations: recommendations,
+    });
   }
 
   private async addMedicationUptitrationMessageIfNeeded(input: {

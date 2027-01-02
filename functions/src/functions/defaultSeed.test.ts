@@ -66,8 +66,10 @@ describeWithEmulators("function: defaultSeed", (env) => {
     expect(userQuestionnaireResponses.docs.length).toBeGreaterThanOrEqual(1);
 
     const userSymptomScores = await env.collections
-      .userQuestionnaireResponses(user.id)
+      .userSymptomScores(user.id)
       .get();
-    expect(userSymptomScores.docs.length).toBeGreaterThanOrEqual(1);
+    expect(userSymptomScores.docs.map((doc) => doc.id).sort()).toEqual(
+      userQuestionnaireResponses.docs.map((doc) => doc.id).sort(),
+    );
   }, 30_000);
 });
